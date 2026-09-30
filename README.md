@@ -67,12 +67,25 @@ environment variables so the number is never hardcoded in the UI:
   and quantities it contains.
 - Product photos live in `server/public/images/`.
 
-## Deploying
+## Deploying on Vercel
 
-- **Backend**: deploy `server/` to Render or Railway (Node web service,
-  `npm install && npm start`), with `WHATSAPP_NUMBER` set as an env var. Note
-  the deployed URL.
-- **Frontend**: set `VITE_API_BASE` to that backend URL when building
-  (`client/.env`: `VITE_API_BASE=https://your-api.onrender.com`), then
-  `npm run build` and deploy `client/dist` (GitHub Pages, Vercel, Netlify, or
-  serve it from the same Render service as static files).
+This repository is configured as one Vercel project with two services:
+
+- `client` — Vite/React frontend from `client/`
+- `server` — Express API from `server/`
+
+Public routing is handled by the root `vercel.json`:
+
+- `/api/*` → `server`
+- `/images/*` → `server`
+- everything else → `client`
+
+The browser uses same-origin URLs for `/api` and `/images`, so no frontend API-base environment variable is required.
+
+Set these Vercel environment variables as needed:
+
+- `WHATSAPP_NUMBER`
+- `WHOLESALE_WHATSAPP_NUMBER` (optional; defaults to `WHATSAPP_NUMBER`)
+- `DELIVERY_FEE` (optional)
+
+Local development can still use the existing two-terminal setup, or `vercel dev` to run both services together.
