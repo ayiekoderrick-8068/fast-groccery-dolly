@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../cart/CartContext";
 
 export default function Header() {
-  const { count } = useCart();
+  const { count, openDrawer } = useCart();
   return (
     <header className="site-header">
       <div className="container row">
@@ -10,10 +10,10 @@ export default function Header() {
           <img src="/logo.svg" alt="Fast Frosty Supplies" />
           Fast Frosty Supplies
         </Link>
-        <Link to="/cart" className="cart-link">
+        <button className="cart-link" onClick={openDrawer}>
           🛒 Cart
           {count > 0 && <span className="cart-badge">{count}</span>}
-        </Link>
+        </button>
       </div>
     </header>
   );

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "bundle-weekly-veg",
+    "name": "Weekly Vegetable Basket",
+    "description": "A week's worth of everyday vegetables for a small family: tomatoes, onions, cabbage, carrots, sukuma wiki and dhania.",
+    "price": 750,
+    "image": "/images/cabbages.jpg",
+    "items": [
+      { "productId": "tomatoes", "qty": 2 },
+      { "productId": "red_onions", "qty": 1 },
+      { "productId": "cabbages", "qty": 1 },
+      { "productId": "carrots", "qty": 1 },
+      { "productId": "sukuma_wiki", "qty": 2 },
+      { "productId": "dhania", "qty": 1 }
+    ]
+  },
+  {
+    "id": "bundle-family-fruit",
+    "name": "Family Fruit Basket",
+    "description": "A mixed basket of seasonal fruit: watermelon, pineapple, bananas, mangoes and apples.",
+    "price": 900,
+    "image": "/images/watermelons.jpg",
+    "items": [
+      { "productId": "watermelons", "qty": 1 },
+      { "productId": "pineapples", "qty": 1 },
+      { "productId": "ripe_banana", "qty": 1 },
+      { "productId": "mangoes", "qty": 4 },
+      { "productId": "red_apples", "qty": 4 }
+    ]
+  },
+  {
+    "id": "bundle-kitchen-essentials",
+    "name": "Kenyan Kitchen Essentials",
+    "description": "The staples every Kenyan kitchen needs: potatoes, onions, garlic, ginger, tomatoes and chilli.",
+    "price": 650,
+    "image": "/images/irish_potatoes.jpg",
+    "items": [
+      { "productId": "irish_potatoes", "qty": 1 },
+      { "productId": "red_onions", "qty": 1 },
+      { "productId": "garlic", "qty": 1 },
+      { "productId": "ginger", "qty": 1 },
+      { "productId": "tomatoes", "qty": 1 },
+      { "productId": "chilli", "qty": 1 }
+    ]
+  },
+  {
+    "id": "bundle-smoothie-pack",
+    "name": "Smoothie Pack",
+    "description": "Everything for a fresh smoothie: bananas, pineapple, strawberries, passion fruit and mango.",
+    "price": 550,
+    "image": "/images/strawberries.jpg",
+    "items": [
+      { "productId": "ripe_banana", "qty": 1 },
+      { "productId": "pineapples", "qty": 1 },
+      { "productId": "strawberries", "qty": 1 },
+      { "productId": "passion_fruits", "qty": 1 },
+      { "productId": "mangoes", "qty": 3 }
+    ]
+  }
+]

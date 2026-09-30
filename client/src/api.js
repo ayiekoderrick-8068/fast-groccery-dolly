@@ -18,7 +18,15 @@ export const api = {
   },
   product: (id) => getJSON(`/api/products/${id}`),
   related: (id) => getJSON(`/api/products/${id}/related`),
+  bundles: () => getJSON("/api/bundles"),
+  bundle: (id) => getJSON(`/api/bundles/${id}`),
 };
+
+// A cart line can be a real product or a bundle (id starts with "bundle-").
+// This fetches whichever one it actually is.
+export function fetchItem(id) {
+  return id.startsWith("bundle-") ? api.bundle(id) : api.product(id);
+}
 
 export function imageUrl(path) {
   if (!path) return "";

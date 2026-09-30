@@ -11,14 +11,18 @@
     "unit": "sack",
     "note": "sold in sacks & buckets",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
       "irish potato",
       "irish potatoes",
       "potatoes",
-      "potato"
-    ]
+      "potato",
+      "viazi",
+      "viazi mviringo"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "garlic",
@@ -35,8 +39,12 @@
     "popular": false,
     "sale": false,
     "keywords": [
-      "garlic"
-    ]
+      "garlic",
+      "kitunguu saumu",
+      "kitunguu thomu"
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "ripe_banana",
@@ -50,13 +58,16 @@
     "unit": "bunch",
     "note": "sold also in bunches",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
       "ripe banana",
       "bananas",
-      "banana"
-    ]
+      "banana",
+      "ndizi"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "garden_peas",
@@ -76,7 +87,9 @@
       "garden peas",
       "peas",
       "pea"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "tomatoes",
@@ -90,12 +103,15 @@
     "unit": "kg",
     "note": "sales per kg",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
       "tomatoes",
-      "tomato"
-    ]
+      "tomato",
+      "nyanya"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "red_onions",
@@ -109,14 +125,18 @@
     "unit": "kg",
     "note": "sales per kg",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
       "red onions",
       "red onion",
       "onions",
-      "onion"
-    ]
+      "onion",
+      "kitunguu",
+      "vitunguu"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "sweet_potatoes",
@@ -134,8 +154,11 @@
     "sale": false,
     "keywords": [
       "sweet potatoes",
-      "sweet potato"
-    ]
+      "sweet potato",
+      "viazi vitamu"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "arrow_roots",
@@ -157,7 +180,9 @@
       "arrowroots",
       "arrowroot",
       "nduma"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "watermelons",
@@ -165,19 +190,22 @@
     "category": "Fruits",
     "description": "Watermelons, sales per head. Fresh from Fast Frosty Supplies and delivered next day.",
     "price": 200,
-    "discountPrice": null,
+    "discountPrice": 150,
     "image": "/images/watermelons.jpg",
     "stock": 99,
     "unit": "head",
     "note": "sales per head",
-    "featured": false,
+    "featured": true,
     "popular": false,
-    "sale": false,
+    "sale": true,
     "keywords": [
       "watermelons",
       "watermelon",
-      "melon"
-    ]
+      "melon",
+      "tikiti maji"
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "pineapples",
@@ -185,18 +213,21 @@
     "category": "Fruits",
     "description": "Pineapples, priced by size, per head. Fresh from Fast Frosty Supplies and delivered next day.",
     "price": 150,
-    "discountPrice": null,
+    "discountPrice": 120,
     "image": "/images/pineapples.jpg",
     "stock": 99,
     "unit": "head",
     "note": "priced by size, per head",
-    "featured": false,
+    "featured": true,
     "popular": false,
-    "sale": false,
+    "sale": true,
     "keywords": [
       "pineapples",
-      "pineapple"
-    ]
+      "pineapple",
+      "nanasi"
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "strawberries",
@@ -206,16 +237,18 @@
     "price": 300,
     "discountPrice": null,
     "image": "/images/strawberries.jpg",
-    "stock": 99,
+    "stock": 4,
     "unit": "pack",
     "note": "sales from 250g pack",
-    "featured": false,
+    "featured": true,
     "popular": false,
     "sale": false,
     "keywords": [
       "strawberries",
       "strawberry"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "white_passion",
@@ -225,7 +258,7 @@
     "price": 250,
     "discountPrice": null,
     "image": "/images/white_passion.jpg",
-    "stock": 99,
+    "stock": 5,
     "unit": "kg",
     "note": "sales per kg",
     "featured": false,
@@ -233,7 +266,9 @@
     "sale": false,
     "keywords": [
       "white passion"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "chilli",
@@ -253,8 +288,11 @@
       "chilli",
       "chili",
       "chillies",
-      "hoho"
-    ]
+      "hoho",
+      "pilipili"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "pawpaw",
@@ -272,8 +310,11 @@
     "sale": false,
     "keywords": [
       "pawpaw",
-      "papaya"
-    ]
+      "papaya",
+      "papai"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "broccoli",
@@ -283,7 +324,7 @@
     "price": 150,
     "discountPrice": null,
     "image": "/images/broccoli.jpg",
-    "stock": 99,
+    "stock": 0,
     "unit": "kg",
     "note": "sold per kg & head size",
     "featured": false,
@@ -291,7 +332,9 @@
     "sale": false,
     "keywords": [
       "broccoli"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "cauliflower",
@@ -309,7 +352,9 @@
     "sale": false,
     "keywords": [
       "cauliflower"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "mangoes",
@@ -322,14 +367,17 @@
     "stock": 99,
     "unit": "piece",
     "note": "sales per piece",
-    "featured": false,
+    "featured": true,
     "popular": false,
     "sale": false,
     "keywords": [
       "mangoes",
       "mangos",
-      "mango"
-    ]
+      "mango",
+      "maembe"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "egg_plant",
@@ -349,8 +397,11 @@
       "egg plant",
       "eggplant",
       "brinjal",
-      "aubergine"
-    ]
+      "aubergine",
+      "biringanya"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "okra",
@@ -368,8 +419,12 @@
     "sale": false,
     "keywords": [
       "okra",
-      "ladies finger"
-    ]
+      "ladies finger",
+      "mlenda",
+      "binamu"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "green_apple",
@@ -388,7 +443,9 @@
     "keywords": [
       "green apple",
       "green apples"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "red_apples",
@@ -396,20 +453,22 @@
     "category": "Fruits",
     "description": "Red Apples, sales in pieces. Fresh from Fast Frosty Supplies and delivered next day.",
     "price": 50,
-    "discountPrice": null,
+    "discountPrice": 40,
     "image": "/images/red_apples.jpg",
     "stock": 99,
     "unit": "piece",
     "note": "sales in pieces",
     "featured": false,
     "popular": false,
-    "sale": false,
+    "sale": true,
     "keywords": [
       "red apples",
       "red apple",
       "apples",
       "apple"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "lemons",
@@ -427,8 +486,11 @@
     "sale": false,
     "keywords": [
       "lemons",
-      "lemon"
-    ]
+      "lemon",
+      "ndimu"
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "plantain",
@@ -447,7 +509,9 @@
     "keywords": [
       "plantain",
       "plantains"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "matoke",
@@ -468,8 +532,11 @@
       "unripe bananas",
       "unripe banana",
       "green bananas",
-      "green banana"
-    ]
+      "green banana",
+      "ndizi mbivu"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "dhania",
@@ -482,14 +549,17 @@
     "stock": 99,
     "unit": "bunch",
     "note": "sales per bunch",
-    "featured": false,
+    "featured": true,
     "popular": false,
     "sale": false,
     "keywords": [
       "dhania",
       "coriander",
-      "cilantro"
-    ]
+      "cilantro",
+      "giligilani"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "rosemary",
@@ -507,7 +577,9 @@
     "sale": false,
     "keywords": [
       "rosemary"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "mint",
@@ -525,7 +597,9 @@
     "sale": false,
     "keywords": [
       "mint"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "ginger",
@@ -543,7 +617,9 @@
     "sale": false,
     "keywords": [
       "ginger"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "red_lettuce",
@@ -561,7 +637,9 @@
     "sale": false,
     "keywords": [
       "red lettuce"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "green_lettuce",
@@ -580,7 +658,9 @@
     "keywords": [
       "green lettuce",
       "lettuce"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "red_cabbages",
@@ -599,7 +679,9 @@
     "keywords": [
       "red cabbage",
       "red cabbages"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "cabbages",
@@ -617,8 +699,11 @@
     "sale": false,
     "keywords": [
       "cabbage",
-      "cabbages"
-    ]
+      "cabbages",
+      "kabichi"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "carrots",
@@ -631,13 +716,16 @@
     "stock": 99,
     "unit": "kg",
     "note": "sales per kg",
-    "featured": false,
+    "featured": true,
     "popular": false,
     "sale": false,
     "keywords": [
       "carrots",
-      "carrot"
-    ]
+      "carrot",
+      "karoti"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "sukuma_wiki",
@@ -651,14 +739,16 @@
     "unit": "kg",
     "note": "from as low as Ksh 20",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
       "sukuma wiki",
       "sukuma",
       "kales",
       "collard greens"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "spinach",
@@ -672,11 +762,14 @@
     "unit": "kg",
     "note": "from as low as Ksh 20",
     "featured": false,
-    "popular": false,
+    "popular": true,
     "sale": false,
     "keywords": [
-      "spinach"
-    ]
+      "spinach",
+      "mchicha"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "imported_oranges",
@@ -697,7 +790,9 @@
       "imported orange",
       "oranges",
       "orange"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "grapes",
@@ -707,7 +802,7 @@
     "price": 400,
     "discountPrice": null,
     "image": "/images/grapes.jpg",
-    "stock": 99,
+    "stock": 3,
     "unit": "pack",
     "note": "sold full packed",
     "featured": false,
@@ -716,7 +811,9 @@
     "keywords": [
       "grapes",
       "grape"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "green_maize",
@@ -735,8 +832,11 @@
     "keywords": [
       "green maize",
       "maize",
-      "corn"
-    ]
+      "corn",
+      "mahindi"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "spring_onions",
@@ -756,8 +856,11 @@
       "spring onions",
       "spring onion",
       "scallions",
-      "scallion"
-    ]
+      "scallion",
+      "kitunguu majani"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "leeks",
@@ -776,7 +879,9 @@
     "keywords": [
       "leeks",
       "leek"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "white_onions",
@@ -794,8 +899,12 @@
     "sale": false,
     "keywords": [
       "white onions",
-      "white onion"
-    ]
+      "white onion",
+      "kitunguu",
+      "vitunguu"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "managu",
@@ -814,7 +923,9 @@
     "keywords": [
       "managu",
       "african nightshade"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "green_pepper",
@@ -832,8 +943,11 @@
     "sale": false,
     "keywords": [
       "green pepper",
-      "green peppers"
-    ]
+      "green peppers",
+      "pilipili hoho"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "red_pepper",
@@ -851,8 +965,11 @@
     "sale": false,
     "keywords": [
       "red pepper",
-      "red capsicum"
-    ]
+      "red capsicum",
+      "pilipili hoho"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "yellow_pepper",
@@ -870,8 +987,11 @@
     "sale": false,
     "keywords": [
       "yellow pepper",
-      "yellow capsicum"
-    ]
+      "yellow capsicum",
+      "pilipili hoho"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "passion_fruits",
@@ -891,7 +1011,9 @@
       "passion fruits",
       "passion fruit",
       "passion"
-    ]
+    ],
+    "localProduce": false,
+    "qtyType": "count"
   },
   {
     "id": "cucumbers",
@@ -910,7 +1032,9 @@
     "keywords": [
       "cucumbers",
       "cucumber"
-    ]
+    ],
+    "localProduce": true,
+    "qtyType": "count"
   },
   {
     "id": "gojet",
@@ -930,6 +1054,242 @@
       "gojet",
       "courgette",
       "zucchini"
+    ],
+    "localProduce": true,
+    "qtyType": "count"
+  },
+  {
+    "id": "beef_steak",
+    "name": "Beef Steak",
+    "category": "Meat & Poultry",
+    "description": "Beef Steak, cut for grilling or frying. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 700,
+    "discountPrice": null,
+    "image": "/images/beef_steak.svg",
+    "stock": 40,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Sirloin, boneless",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": true,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "beef steak",
+      "steak",
+      "beef",
+      "nyama ya ng'ombe",
+      "nyama"
+    ]
+  },
+  {
+    "id": "beef_cubes",
+    "name": "Beef Cubes",
+    "category": "Meat & Poultry",
+    "description": "Beef Cubes, ready for stewing. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 650,
+    "discountPrice": null,
+    "image": "/images/beef_cubes.svg",
+    "stock": 40,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Stewing cubes, bone-in option available",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "beef cubes",
+      "beef",
+      "stew meat",
+      "nyama ya ng'ombe",
+      "nyama"
+    ]
+  },
+  {
+    "id": "minced_beef",
+    "name": "Minced Beef",
+    "category": "Meat & Poultry",
+    "description": "Minced Beef, freshly ground. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 600,
+    "discountPrice": null,
+    "image": "/images/minced_beef.svg",
+    "stock": 35,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Freshly ground",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": true,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "minced beef",
+      "ground beef",
+      "mince",
+      "nyama ya kusaga"
+    ]
+  },
+  {
+    "id": "goat_meat",
+    "name": "Goat Meat",
+    "category": "Meat & Poultry",
+    "description": "Goat Meat, bone-in, cut to size. Fresh and delivered from Fast Frosty Supplies.",
+    "price": 800,
+    "discountPrice": null,
+    "image": "/images/goat_meat.svg",
+    "stock": 25,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Bone-in, mixed cuts",
+    "storage": "Fresh",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "goat meat",
+      "goat",
+      "chevon",
+      "nyama ya mbuzi",
+      "mbuzi"
+    ]
+  },
+  {
+    "id": "beef_liver",
+    "name": "Beef Liver",
+    "category": "Meat & Poultry",
+    "description": "Beef Liver, cleaned and sliced. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 350,
+    "discountPrice": null,
+    "image": "/images/beef_liver.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Cleaned, sliced",
+    "storage": "Chilled",
+    "availableToday": false,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "beef liver",
+      "liver",
+      "maini"
+    ]
+  },
+  {
+    "id": "whole_chicken",
+    "name": "Whole Chicken",
+    "category": "Meat & Poultry",
+    "description": "Whole Chicken, cleaned and dressed. Fresh from Fast Frosty Supplies and delivered same day.",
+    "price": 700,
+    "discountPrice": null,
+    "image": "/images/whole_chicken.svg",
+    "stock": 18,
+    "unit": "piece",
+    "qtyType": "count",
+    "cut": "Whole, dressed",
+    "storage": "Fresh",
+    "availableToday": true,
+    "note": "sold per piece",
+    "featured": true,
+    "popular": true,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "whole chicken",
+      "chicken",
+      "kuku"
+    ]
+  },
+  {
+    "id": "chicken_breast",
+    "name": "Chicken Breast",
+    "category": "Meat & Poultry",
+    "description": "Chicken Breast, boneless and skinless. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 600,
+    "discountPrice": null,
+    "image": "/images/chicken_breast.svg",
+    "stock": 30,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Boneless, skinless",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": true,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "chicken breast",
+      "chicken",
+      "kuku",
+      "breast"
+    ]
+  },
+  {
+    "id": "chicken_thighs",
+    "name": "Chicken Thighs",
+    "category": "Meat & Poultry",
+    "description": "Chicken Thighs, bone-in, skin-on. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 500,
+    "discountPrice": null,
+    "image": "/images/chicken_thighs.svg",
+    "stock": 30,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Bone-in, skin-on",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "keywords": [
+      "chicken thighs",
+      "chicken",
+      "kuku",
+      "thighs"
+    ]
+  },
+  {
+    "id": "sausages",
+    "name": "Sausages",
+    "category": "Meat & Poultry",
+    "description": "Sausages, pork-free beef sausages, pack of 8. Chilled and delivered fresh from Fast Frosty Supplies.",
+    "price": 450,
+    "discountPrice": null,
+    "image": "/images/sausages.svg",
+    "stock": 22,
+    "unit": "pack",
+    "qtyType": "count",
+    "cut": "Pack of 8",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold per pack of 8",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "sausages",
+      "soseji",
+      "beef sausages"
     ]
   }
 ]
