@@ -1,15 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api";
+import { CATEGORY_LIST } from "../lib/categories";
+import { SORT_OPTIONS } from "../lib/sortOptions";
 import ProductCard from "../components/ProductCard";
+import CategoryCard from "../components/CategoryCard";
 import WholesaleSection from "../components/WholesaleSection";
-
-const SORTS = [
-  { value: "popular", label: "Most Popular" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "newest", label: "Newest" },
-];
 
 export default function Shop() {
   const [searchParams] = useSearchParams();
@@ -59,6 +55,15 @@ export default function Shop() {
 
   return (
     <div className="container">
+      <div className="shop-header">
+        <h1>Shop Fresh Food</h1>
+        <p>Browse fresh produce, meat, poultry and everyday food essentials.</p>
+      </div>
+
+      <div className="category-cards-grid">
+        {CATEGORY_LIST.map((c) => <CategoryCard key={c.slug} category={c} />)}
+      </div>
+
       <div className="toolbar">
         <input
           className="search-input"
@@ -79,7 +84,7 @@ export default function Shop() {
             ))}
           </div>
           <select className="sort-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products">
-            {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+            {SORT_OPTIONS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
         </div>
       </div>

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { useCart } from "../cart/CartContext";
+import { CATEGORY_LIST } from "../lib/categories";
 
-const NAV = [
+const NAV_BEFORE = [
   { to: "/", label: "Home", end: true },
-  { to: "/shop", label: "Shop" },
-  { to: "/shop", label: "Categories" },
+  { to: "/shop", label: "Shop", end: true },
+];
+const NAV_AFTER = [
   { to: "/shop#wholesale", label: "Bulk Orders" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -40,7 +42,22 @@ export default function Header() {
         </Link>
 
         <nav className="main-nav">
-          {NAV.map((item) => (
+          {NAV_BEFORE.map((item) => (
+            <NavLink key={item.label} to={item.to} end={item.end} className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
+              {item.label}
+            </NavLink>
+          ))}
+
+          <div className="nav-dropdown">
+            <Link to="/shop" className="nav-link">Categories</Link>
+            <div className="nav-dropdown-menu">
+              {CATEGORY_LIST.map((c) => (
+                <Link key={c.slug} to={`/shop/${c.slug}`}>{c.name}</Link>
+              ))}
+            </div>
+          </div>
+
+          {NAV_AFTER.map((item) => (
             <NavLink key={item.label} to={item.to} end={item.end} className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
               {item.label}
             </NavLink>
@@ -60,7 +77,18 @@ export default function Header() {
 
       {menuOpen && (
         <nav className="mobile-nav">
-          {NAV.map((item) => (
+          {NAV_BEFORE.map((item) => (
+            <NavLink key={item.label} to={item.to} end={item.end} onClick={() => setMenuOpen(false)}>
+              {item.label}
+            </NavLink>
+          ))}
+          <span className="mobile-nav-heading">Categories</span>
+          {CATEGORY_LIST.map((c) => (
+            <NavLink key={c.slug} to={`/shop/${c.slug}`} className="mobile-nav-subitem" onClick={() => setMenuOpen(false)}>
+              {c.name}
+            </NavLink>
+          ))}
+          {NAV_AFTER.map((item) => (
             <NavLink key={item.label} to={item.to} end={item.end} onClick={() => setMenuOpen(false)}>
               {item.label}
             </NavLink>

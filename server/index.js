@@ -56,6 +56,7 @@ app.get("/api/products", (req, res) => {
 
   if (sort === "price_asc") list = [...list].sort((a, b) => priceOf(a) - priceOf(b));
   else if (sort === "price_desc") list = [...list].sort((a, b) => priceOf(b) - priceOf(a));
+  else if (sort === "name_asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   else if (sort === "newest") list = [...list].reverse(); // later entries were added more recently
   else if (sort === "popular") list = [...list].sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
 
