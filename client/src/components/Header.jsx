@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { useCart } from "../cart/CartContext";
 
 const NAV = [
@@ -14,9 +14,25 @@ const NAV = [
 export default function Header() {
   const { count, openDrawer } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
+  // Only the homepage has a hero behind the navbar to blend into; everywhere
+  // else the header is always solid. On the homepage it starts transparent
+  // (over the hero image) and turns solid once the user scrolls past it.
+  useEffect(() => {
+    if (!isHome) { setScrolled(false); return; }
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
+  const transparent = isHome && !scrolled;
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${transparent ? "site-header-transparent" : "site-header-solid"}`}>
       <div className="container row">
         <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
           <img src="/logo.svg" alt="Fast Frosty Supplies" />

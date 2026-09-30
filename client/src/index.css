@@ -12,6 +12,7 @@
   --meat: #8B3A2E;
   --whatsapp: #25D366;
   --whatsapp-dark: #128C4A;
+  --header-h: 92px;
 }
 
 * { box-sizing: border-box; }
@@ -33,21 +34,36 @@ button { font-family: inherit; cursor: pointer; }
   padding: 0 20px;
 }
 
-/* header */
+/* header - fixed over the page; main{padding-top} compensates, and .hero
+   cancels that padding to sit flush at y=0 behind it (see hero rules). */
 .site-header {
-  background: linear-gradient(180deg, #1B6E52, #123E30);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 45;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
   color: #F8F4EC;
-  padding: 18px 0;
+  transition: background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease;
 }
-.site-header .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-header-transparent {
+  background: rgba(8, 70, 50, 0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.site-header-solid {
+  background: linear-gradient(180deg, #1B6E52, #123E30);
+  box-shadow: 0 2px 14px rgba(0,0,0,0.14);
+}
+.site-header .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; flex-shrink: 0; }
 .brand img { height: 34px; width: auto; }
-.cart-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 16px; font-weight: 700; color: #fff; border: none; font-size: 14px; }
+.cart-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 16px; font-weight: 700; color: #fff; border: none; font-size: 14px; }
 .cart-badge { background: #E3A857; color: #173F33; border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 800; }
 
 /* main nav */
-.main-nav { display: flex; align-items: center; gap: 26px; flex: 1; justify-content: center; }
-.nav-link { color: rgba(248,244,236,0.82); font-weight: 700; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+.main-nav { display: flex; align-items: center; gap: 32px; flex: 1; justify-content: center; }
+.nav-link { color: rgba(248,244,236,0.85); font-weight: 700; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav-link.active, .nav-link:hover { color: #fff; border-bottom-color: #E3A857; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; padding: 6px; }
@@ -55,11 +71,25 @@ button { font-family: inherit; cursor: pointer; }
 .mobile-nav { display: none; }
 
 @media (max-width: 860px) {
+  :root { --header-h: 76px; }
   .main-nav { display: none; }
   .menu-toggle { display: flex; }
-  .mobile-nav { display: flex; flex-direction: column; padding: 6px 20px 16px; gap: 2px; }
+  .mobile-nav {
+    display: flex; flex-direction: column; padding: 6px 20px 16px; gap: 2px;
+    position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 44;
+    background: rgba(9, 46, 35, 0.98);
+  }
   .mobile-nav a { color: #F8F4EC; font-weight: 700; font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
 }
+@media (max-width: 480px) {
+  :root { --header-h: 68px; }
+  .brand { font-size: 16px; }
+  .brand img { height: 28px; }
+}
+
+/* every page's content sits below the fixed header; the homepage hero
+   cancels this to tuck up under the transparent navbar (see .hero). */
+main { padding-top: var(--header-h); }
 
 /* search + tabs */
 .toolbar { padding: 18px 0 6px; }
@@ -282,20 +312,67 @@ button { font-family: inherit; cursor: pointer; }
 .wholesale-section { scroll-margin-top: 90px; }
 .product-row-section { scroll-margin-top: 90px; }
 
-/* ---------- landing page ---------- */
+/* ---------- landing page hero / slider ---------- */
+/* Sits flush at the very top of the page (cancels main's padding-top) so
+   its image extends up behind the fixed, transparent navbar. Height
+   includes that navbar - see per-breakpoint min-heights below. */
 .hero {
-  position: relative; padding: 78px 0; background-size: cover; background-position: center;
-  background-color: #123E30; /* shows while the photo loads */
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-h));
+  /* fixed (not min-) height: the arrows are positioned at 50% of this box,
+     so it must stay a known value regardless of how much text a slide has */
+  height: 700px;
+  display: flex;
+  align-items: center;
+  background-color: #123E30; /* shows while photos load */
 }
+.hero-slide-stack { position: absolute; inset: 0; }
+.hero-slide-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 900ms ease;
+}
+.hero-slide-img.is-active { opacity: 1; }
 .hero-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(15,46,36,0.92) 0%, rgba(15,46,36,0.8) 38%, rgba(15,46,36,0.4) 75%, rgba(15,46,36,0.25) 100%);
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(100deg, rgba(5,55,40,0.72) 0%, rgba(5,55,40,0.55) 42%, rgba(5,55,40,0.32) 100%);
 }
-.hero-grid { position: relative; z-index: 1; }
-.hero-copy { max-width: 560px; }
+.hero-grid { position: relative; z-index: 2; width: 100%; }
+.hero-copy { max-width: 560px; animation: heroFadeIn 500ms ease; }
 .hero-copy h1 { font-size: 34px; line-height: 1.2; margin: 0 0 14px; color: #fff; }
 .hero-copy p { color: rgba(248,244,236,0.92); font-size: 15.5px; line-height: 1.6; margin: 0 0 24px; max-width: 46ch; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 42px; height: 42px; border-radius: 50%; border: none;
+  background: rgba(8,40,30,0.4); color: #fff; font-size: 24px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .15s ease;
+}
+.hero-arrow:hover { background: rgba(8,40,30,0.65); }
+.hero-arrow-prev { left: 16px; }
+.hero-arrow-next { right: 16px; }
+
+.hero-dots { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
+.hero-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: rgba(255,255,255,0.45); padding: 0; }
+.hero-dot.is-active { background: #fff; width: 22px; border-radius: 5px; transition: width .2s ease; }
+
+@media (max-width: 900px) {
+  .hero { height: 600px; }
+}
+/* Below this width the hero text spans the full column, right where the
+   arrows would sit vertically-centered - swipe + dots take over instead. */
+@media (max-width: 640px) {
+  .hero-arrow { display: none; }
+}
+@media (max-width: 520px) {
+  .hero { height: 560px; }
+}
 
 .section-block { padding: 44px 0; }
 .section-heading { font-size: 22px; font-weight: 800; margin: 0 0 22px; text-align: center; }
@@ -336,7 +413,6 @@ button { font-family: inherit; cursor: pointer; }
   .benefits-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) {
-  .hero { padding: 56px 0; }
   .hero-copy h1 { font-size: 26px; }
   .benefits-grid { grid-template-columns: 1fr; }
 }

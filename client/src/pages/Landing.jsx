@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { api, imageUrl } from "../api";
 import { useSettings, whatsappLink } from "../SettingsContext";
 import { PAGES } from "../lib/content";
+import { HERO_SLIDES } from "../lib/heroSlides";
 import ProductCard from "../components/ProductCard";
 import WholesaleSection from "../components/WholesaleSection";
+import HeroSlider from "../components/HeroSlider";
 import { WhatsAppIcon } from "../components/CartDrawer";
 
 const OFFERS = [
@@ -43,25 +45,7 @@ export default function Landing() {
 
   return (
     <div>
-      {/* HERO */}
-      <section className="hero" style={{ backgroundImage: `url(${imageUrl("/images/hero-bg.jpg")})` }}>
-        <div className="hero-overlay" />
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1>Fresh Food. Easy Ordering. Delivered to You.</h1>
-            <p>
-              Shop fresh produce, meat, poultry and everyday food supplies from Fast Frosty Supplies.
-              Add what you need to your cart and confirm your order directly through WhatsApp.
-            </p>
-            <div className="hero-actions">
-              <Link to="/shop" className="btn">Shop Now</Link>
-              <a className="btn btn-whatsapp" href={heroWaHref} target="_blank" rel="noreferrer">
-                <WhatsAppIcon /> Order on WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider slides={HERO_SLIDES} />
 
       {/* WHAT WE OFFER */}
       <section className="container section-block">
