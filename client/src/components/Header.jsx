@@ -8,7 +8,7 @@ const NAV_BEFORE = [
   { to: "/shop", label: "Shop", end: true },
 ];
 const NAV_AFTER = [
-  { to: "/shop#wholesale", label: "Bulk Orders" },
+  { to: "/bulk-orders", label: "Bulk Orders" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];

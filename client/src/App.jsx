@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Landing from "./pages/Landing";
 import Shop from "./pages/Shop";
 import CategoryPage from "./pages/CategoryPage";
+import BulkOrders from "./pages/BulkOrders";
 import ProductPage from "./pages/ProductPage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/shop/:slug" element={<CategoryPage />} />
+          <Route path="/bulk-orders" element={<BulkOrders />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/bundle/:id" element={<ProductPage />} />
           <Route path="/about" element={<About />} />

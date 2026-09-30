@@ -12,7 +12,7 @@ import { WhatsAppIcon } from "../components/CartDrawer";
 const OFFERS = [
   { title: "Fresh Produce", text: "Fresh fruits, vegetables, herbs and everyday kitchen essentials.", image: "/images/tomatoes.jpg", link: "/shop" },
   { title: "Meat & Poultry", text: "Fresh and chilled meat and poultry for homes and businesses.", image: "/images/beef_steak.svg", link: "/shop?category=Meat%20%26%20Poultry" },
-  { title: "Bulk Supplies", text: "Flexible quantities for restaurants, hotels, shops and other businesses.", image: "/images/sukuma_wiki.jpg", link: "/shop#wholesale" },
+  { title: "Bulk Supplies", text: "Flexible quantities for restaurants, hotels, shops and other businesses.", image: "/images/sukuma_wiki.jpg", link: "/bulk-orders" },
   { title: "Fresh Food Bundles", text: "Convenient food baskets and bundles for households and regular customers.", image: "/images/strawberries.jpg", link: "/shop#bundles" },
 ];
 

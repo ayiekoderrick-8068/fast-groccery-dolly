@@ -493,3 +493,129 @@ main { padding-top: var(--header-h); }
 @media (max-width: 620px) {
   .contact-cards { grid-template-columns: 1fr; }
 }
+
+/* ---------- bulk orders page ---------- */
+.bulk-hero {
+  background: linear-gradient(180deg, #F0EADA, #F8F4EC);
+  padding: 32px 0 28px; text-align: left; border-bottom: 1px solid var(--frame);
+}
+.bulk-hero-inner { max-width: 640px; }
+.bulk-hero-inner h1 { font-size: 26px; margin: 0 0 10px; }
+.bulk-hero-inner p { margin: 0 0 6px; color: var(--text2); font-size: 14.5px; line-height: 1.55; }
+.bulk-hero-sub { font-size: 13px !important; color: var(--muted) !important; margin-bottom: 18px !important; }
+
+/* align-items is the default (stretch) on purpose: .bulk-sidebar needs to be
+   as tall as .bulk-main for its sticky child to have room to stick while
+   the (much longer) builder column scrolls past it. */
+.bulk-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; padding: 28px 0 60px; }
+.bulk-sidebar-sticky { position: sticky; top: calc(var(--header-h) + 16px); }
+
+.bulk-mode-tabs { padding: 0 0 4px; }
+.bulk-tab-panel { margin-top: 16px; }
+.bulk-import-notice { font-size: 13px; color: var(--accent); background: #E6F3EC; padding: 10px 12px; border-radius: 12px; margin-top: 12px; }
+
+/* choose products */
+.bulk-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
+.bulk-pick-card { background: var(--card); border: 1px solid var(--frame); border-radius: 16px; overflow: hidden; }
+.bulk-pick-image { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; display: block; }
+.bulk-pick-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bulk-pick-name { font-weight: 700; font-size: 13.5px; }
+.bulk-pick-price { font-size: 12.5px; color: var(--muted); margin-top: -6px; }
+.bulk-pick-total { font-size: 12.5px; color: var(--text2); }
+
+/* quantity input */
+.bulk-qty-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.bulk-qty-chip { border: 1px solid var(--frame); background: var(--bg); border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+.bulk-qty-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bulk-qty-input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 10px; font-size: 13px; font-family: inherit; }
+.bulk-qty-lg .bulk-qty-chip { padding: 5px 12px; font-size: 13px; }
+.bulk-qty-lg .bulk-qty-input { padding: 9px 12px; font-size: 14px; }
+
+/* enter my list table */
+.bulk-list-table { margin-top: 16px; }
+.bulk-list-head, .bulk-list-row {
+  display: grid; grid-template-columns: 2fr 1.3fr .9fr .9fr .9fr .9fr 30px;
+  gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--frame);
+}
+.bulk-list-head { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 800; border-bottom: 2px solid var(--frame); }
+.bulk-list-cell { font-size: 13.5px; padding-top: 4px; }
+.bulk-list-name-cell { position: relative; }
+.bulk-list-name-cell input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; }
+.bulk-list-notes { margin-top: 6px; font-size: 12px !important; color: var(--text2); }
+.bulk-list-cell select { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 8px; font-size: 13px; font-family: inherit; }
+.bulk-autocomplete {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin-top: 4px;
+  background: var(--card); border: 1px solid var(--frame); border-radius: 12px; box-shadow: 0 10px 26px rgba(23,63,51,0.14);
+  overflow: hidden;
+}
+.bulk-autocomplete button { display: block; width: 100%; text-align: left; padding: 9px 12px; font-size: 13px; background: none; border: none; }
+.bulk-autocomplete button:hover { background: var(--bg); }
+.bulk-duplicate-hint { font-size: 11.5px; color: var(--warn); margin-top: 5px; }
+.bulk-linklike { background: none; border: none; padding: 0; color: var(--accent); font-weight: 700; font-size: inherit; text-decoration: underline; }
+.bulk-status { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.bulk-status-matched { background: #E6F3EC; color: var(--accent); }
+.bulk-status-unmatched { background: #FBEFE0; color: var(--warn); }
+.bulk-remove { background: none; border: none; color: var(--danger); font-size: 20px; line-height: 1; padding: 0; }
+.bulk-clear-confirm { font-size: 13px; color: var(--text2); }
+
+/* upload / paste */
+.bulk-upload-block { margin-bottom: 22px; }
+.form-field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.bulk-paste-textarea {
+  width: 100%; border: 1px solid var(--frame); border-radius: 12px; padding: 12px 14px;
+  font-size: 13.5px; font-family: inherit; resize: vertical;
+}
+.bulk-upload-filename { margin-top: 8px; font-size: 13px; color: var(--text2); }
+.bulk-upload-notice { margin-top: 8px; font-size: 12.5px; color: var(--warn); background: #FBEFE0; padding: 10px 12px; border-radius: 10px; }
+.bulk-upload-hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+/* summary panel (desktop sidebar + mobile sheet share this) */
+.bulk-summary { background: var(--card); border: 1px solid var(--frame); border-radius: 18px; padding: 20px; }
+.bulk-summary h2 { margin: 0 0 14px; font-size: 16px; }
+.bulk-summary-lines { display: flex; flex-direction: column; gap: 12px; max-height: 320px; overflow-y: auto; }
+.bulk-summary-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.bulk-summary-line-name { font-weight: 700; }
+.bulk-summary-line-detail { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.bulk-summary-line-right { text-align: right; flex-shrink: 0; }
+.bulk-summary-line-right > div:first-child { font-weight: 700; }
+.bulk-summary-metrics { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--text2); margin: 14px 0; padding: 10px 0; border-top: 1px dashed var(--frame); border-bottom: 1px dashed var(--frame); }
+.bulk-summary-totals { margin-top: 4px; }
+.bulk-over-budget span { color: var(--danger); }
+.bulk-summary .btn-block { margin-top: 16px; }
+
+@media (max-width: 980px) {
+  .bulk-layout { grid-template-columns: 1fr; }
+  .bulk-sidebar { display: none; }
+  .bulk-list-head { display: none; }
+  .bulk-list-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
+  .bulk-list-cell::before { content: attr(data-label); display: block; font-size: 10.5px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 2px; }
+}
+
+/* mobile sticky bar + bottom sheet */
+.bulk-mobile-bar {
+  display: none;
+}
+@media (max-width: 980px) {
+  .bulk-mobile-bar {
+    display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 39;
+    background: linear-gradient(180deg,#27AA7E,#1B8D67); color: #fff; border: none; border-radius: 999px;
+    padding: 14px 20px; font-weight: 800; font-size: 14px; box-shadow: 0 10px 26px rgba(23,63,51,0.3);
+  }
+}
+.bulk-bottom-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; max-height: 80vh;
+  background: var(--bg); border-radius: 20px 20px 0 0; overflow-y: auto; box-shadow: 0 -12px 30px rgba(0,0,0,0.18);
+}
+.bulk-bottom-sheet-body { padding: 16px 20px 28px; }
+.bulk-bottom-sheet .bulk-summary { border: none; padding: 0; }
+
+/* customer/fulfilment form */
+.bulk-form { margin-top: 32px; }
+.bulk-form h2 { font-size: 18px; margin: 0 0 16px; }
+.bulk-checkbox-field label { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.bulk-checkbox-field input { width: 16px; height: 16px; }
+.bulk-subfields { background: var(--card); border: 1px solid var(--frame); border-radius: 14px; padding: 14px; margin: -6px 0 16px; }
+.bulk-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.bulk-toggle { border: 1px solid var(--frame); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 13px; color: var(--ink); }
+.bulk-toggle.active { background: linear-gradient(180deg,#27AA7E,#1B8D67); color: #fff; border-color: transparent; }
+.bulk-pickup-note { font-size: 13px; color: var(--text2); background: var(--card); border: 1px solid var(--frame); border-radius: 12px; padding: 12px 14px; }

@@ -10,9 +10,15 @@ React (Vite) frontend + Node.js/Express backend:
   `/api/products/:id/related`, `/api/bundles`, `/api/categories`,
   `/api/settings`, and product photos under `/images`.
 - `client/` — React app (Vite + React Router):
-  - `/` — marketing homepage (hero, how it works, featured products, bulk/business section).
+  - `/` — marketing homepage (hero slider, how it works, featured products, bulk/business section).
   - `/shop` — the product catalogue (search, categories, sort, bundles, wholesale section).
+  - `/shop/:slug` — a dedicated page per major category (fruits, vegetables,
+    meat-poultry, roots-tubers, herbs-greens) - same catalogue data, filtered.
   - `/product/:id` and `/bundle/:id` — a real, shareable page per item.
+  - `/bulk-orders` — a separate bulk-ordering builder (choose products / type
+    a list / paste or upload one) for restaurants, hotels, shops etc., with
+    its own state (`client/src/bulk/`), ending in a WhatsApp request. This is
+    intentionally not the same cart as the normal shop.
   - `/about`, `/contact` — static info pages.
   - Cart is a right-side drawer (not a page) with a WhatsApp checkout modal.
 - `legacy/index.html` — the original single-file version, kept for reference.
@@ -51,8 +57,12 @@ environment variables so the number is never hardcoded in the UI:
   optional `discountPrice`, `stock` (used for In/Low/Out of Stock), `unit`,
   `qtyType` (`"weight"` for kg-stepped items like meat, `"count"` for
   piece/sack/bunch items), badges-driving fields (`featured`, `popular`,
-  `sale`, `localProduce`, `storage`, `availableToday`), and `keywords`
-  (including Swahili/Kenyan alternative names for search).
+  `sale`, `localProduce`, `storage`, `availableToday`), `keywords`
+  (including Swahili/Kenyan alternative names for search), and two fields
+  used only by the bulk-order page: `altUnits` (e.g. Irish Potatoes can be
+  ordered by `sack` or `kg`) and `bulkPrice`/`bulkMinimum` (a lower per-unit
+  price once a quantity threshold is met - only applied when both are
+  explicitly set on a product; never invented).
 - `server/data/bundles.json` — produce bundles, each listing the products
   and quantities it contains.
 - Product photos live in `server/public/images/`.

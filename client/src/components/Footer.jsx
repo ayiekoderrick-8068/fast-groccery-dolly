@@ -27,7 +27,7 @@ export default function Footer() {
           <Link to="/">Home</Link>
           <Link to="/shop">Shop</Link>
           <Link to="/shop">Categories</Link>
-          <Link to="/shop#wholesale">Bulk Orders</Link>
+          <Link to="/bulk-orders">Bulk Orders</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
         </div>
