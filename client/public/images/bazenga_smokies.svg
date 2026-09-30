@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#A5432E"/>
+  <circle cx="300" cy="230" r="120" fill="rgba(255,255,255,0.08)"/>
+  <text x="300" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="90" text-anchor="middle" fill="#ffffff" opacity="0.9">🌭</text>
+  <text x="300" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#ffffff">Bazenga Smokies</text>
+</svg>

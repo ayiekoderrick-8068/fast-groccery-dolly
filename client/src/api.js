@@ -1,7 +1,9 @@
 // Talks to the Node/Express backend through same-origin public routes.
 // In local Vite development, /api and /images are proxied to localhost:4000.
-// On Vercel Services, top-level rewrites route those same paths to the
-// Express service, so the browser never needs an internal service binding.
+// On Vercel Services, a top-level rewrite routes /api to the Express
+// service; /images is served as a static asset by the client service
+// itself (see client/public/images), so the browser never needs an
+// internal service binding for either.
 const BASE = "";
 
 async function getJSON(path) {
