@@ -12,7 +12,7 @@
   --meat: #8B3A2E;
   --whatsapp: #25D366;
   --whatsapp-dark: #128C4A;
-  --header-h: 92px;
+  --header-h: 88px;
 }
 
 * { box-sizing: border-box; }
@@ -44,29 +44,36 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   color: #F8F4EC;
-  transition: background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease;
+  transition: background-color .3s ease, backdrop-filter .3s ease, box-shadow .3s ease;
 }
+/* Nearly invisible at the top of the homepage - the hero's own overlay
+   (see .hero-overlay) is what keeps the nav readable there, not this. */
 .site-header-transparent {
-  background: rgba(8, 70, 50, 0.35);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(10, 50, 35, 0.08);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
+/* Solid on every other page, and on the homepage once scrolled past the hero. */
 .site-header-solid {
-  background: linear-gradient(180deg, #1B6E52, #123E30);
+  background: rgba(7, 70, 50, 0.95);
   box-shadow: 0 2px 14px rgba(0,0,0,0.14);
 }
 .site-header .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; flex-shrink: 0; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
 .brand img { height: 34px; width: auto; }
-.cart-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 16px; font-weight: 700; color: #fff; border: none; font-size: 14px; }
-.cart-badge { background: #E3A857; color: #173F33; border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 800; }
+.cart-link {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 16px;
+  font-weight: 700; color: #fff; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+}
+.cart-badge { background: #E3A857; color: #173F33; border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 800; text-shadow: none; }
 
 /* main nav */
 .main-nav { display: flex; align-items: center; gap: 32px; flex: 1; justify-content: center; }
-.nav-link { color: rgba(248,244,236,0.85); font-weight: 700; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav-link { color: rgba(248,244,236,0.9); font-weight: 700; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
 .nav-link.active, .nav-link:hover { color: #fff; border-bottom-color: #E3A857; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
-.menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; padding: 6px; }
+.menu-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; padding: 6px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
 .menu-toggle span { width: 22px; height: 2px; background: #fff; display: block; }
 .mobile-nav { display: none; }
 
@@ -333,9 +340,12 @@ main { padding-top: var(--header-h); }
   opacity: 0; transition: opacity 900ms ease;
 }
 .hero-slide-img.is-active { opacity: 1; }
+/* One overlay for the whole hero - it sits under the (now near-transparent)
+   fixed navbar too, so nav, headline and image all read as one photograph
+   rather than a dark bar stacked on an image. */
 .hero-overlay {
   position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(100deg, rgba(5,55,40,0.72) 0%, rgba(5,55,40,0.55) 42%, rgba(5,55,40,0.32) 100%);
+  background: linear-gradient(to right, rgba(5,45,30,0.6), rgba(5,45,30,0.3));
 }
 .hero-grid { position: relative; z-index: 2; width: 100%; }
 .hero-copy { max-width: 560px; animation: heroFadeIn 500ms ease; }
