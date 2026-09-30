@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { fetchItem, imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
 import { useCart } from "../cart/CartContext";
 import { useSettings } from "../SettingsContext";
-import { isBundle } from "../lib/product";
+import { isBundle, stockStatus } from "../lib/product";
+import { CartIcon, TrashIcon, ArrowLeftIcon, InfoIcon, BoxIcon, ReceiptIcon, TruckIcon } from "./icons";
 import QtyControl from "./QtyControl";
 import CheckoutModal from "./CheckoutModal";
 
@@ -43,7 +44,11 @@ export default function CartDrawer() {
       <div className="drawer-overlay" onClick={closeDrawer} />
       <aside className="cart-drawer" role="dialog" aria-label="Shopping cart">
         <div className="drawer-header">
-          <h2>Your Cart</h2>
+          <div className="drawer-header-icon"><CartIcon size={22} /></div>
+          <div className="drawer-header-text">
+            <h2>Your Cart</h2>
+            <p>Review your items before checkout</p>
+          </div>
           <button className="drawer-close" onClick={closeDrawer} aria-label="Close cart">×</button>
         </div>
 
@@ -59,6 +64,7 @@ export default function CartDrawer() {
             items.map((it) => {
               const q = cart[it.id] || 0;
               const linkTo = isBundle(it) ? `/bundle/${it.id}` : `/product/${it.id}`;
+              const stock = stockStatus(it);
               return (
                 <div className="drawer-row" key={it.id}>
                   <Link to={linkTo} onClick={closeDrawer} className="drawer-thumb-link">
@@ -69,11 +75,14 @@ export default function CartDrawer() {
                     <div className="drawer-unit-price">
                       {isPriceConfirmed(it) ? `${fmt(priceOf(it))}${it.unit ? ` / ${it.unit}` : ""}` : "Price to be confirmed"}
                     </div>
+                    <div className={`stock-status stock-${stock.tone}`}>{stock.label}</div>
                     <QtyControl item={it} qty={q} onChange={(nq) => setQty(it.id, nq)} max={it.stock ?? Infinity} />
                   </div>
                   <div className="drawer-row-right">
                     <div className="drawer-line-total">{isPriceConfirmed(it) ? fmt(priceOf(it) * q) : "—"}</div>
-                    <button className="drawer-remove" onClick={() => removeFromCart(it.id)}>Remove</button>
+                    <button className="drawer-remove" onClick={() => removeFromCart(it.id)}>
+                      <TrashIcon size={13} /> Remove
+                    </button>
                   </div>
                 </div>
               );
@@ -84,20 +93,23 @@ export default function CartDrawer() {
         {items.length > 0 && (
           <div className="drawer-footer">
             <div className="totals">
-              <div className="line"><span>Items</span><span>{itemCount}</span></div>
-              <div className="line"><span>Subtotal</span><span>{fmt(totals.subtotal)}</span></div>
-              <div className="line"><span>Delivery</span><span>{totals.hasFee ? fmt(totals.fee) : "To be confirmed"}</span></div>
-              <div className="line total-line"><span>Total</span><span>{fmt(totals.total)}</span></div>
+              <div className="line"><span><BoxIcon /> Items</span><span>{itemCount}</span></div>
+              <div className="line"><span><ReceiptIcon /> Subtotal</span><span>{fmt(totals.subtotal)}</span></div>
+              <div className="line"><span><TruckIcon /> Delivery</span><span>{totals.hasFee ? fmt(totals.fee) : "To be confirmed"}</span></div>
               {totals.unpricedCount > 0 && (
                 <div className="line"><span>Awaiting price confirmation</span><span>{totals.unpricedCount}</span></div>
               )}
+              <div className="line total-line"><span>Total</span><span>{fmt(totals.total)}</span></div>
             </div>
             <div className="drawer-actions">
-              <button className="btn btn-ghost" onClick={closeDrawer}>Continue Shopping</button>
-              <button className="btn btn-whatsapp" onClick={() => setCheckoutOpen(true)}>
+              <button className="btn btn-outline" onClick={closeDrawer}>
+                <ArrowLeftIcon /> Continue Shopping
+              </button>
+              <button className="btn btn-solid" onClick={() => setCheckoutOpen(true)}>
                 <WhatsAppIcon /> Order via WhatsApp
               </button>
             </div>
+            <div className="drawer-note"><InfoIcon /> Delivery fee will be calculated and confirmed after you place your order.</div>
           </div>
         )}
       </aside>
