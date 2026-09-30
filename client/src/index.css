@@ -200,15 +200,30 @@ main { padding-top: var(--header-h); }
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(23,63,51,0.1); }
 .card-thumb-wrap { position: relative; display: block; }
-.card-thumb { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background-color: #eee; }
-.card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.card-name { font-weight: 700; font-size: 15px; }
-.card-note { font-size: 12px; color: var(--muted); }
-.card-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; gap: 8px; }
+.card-thumb { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background-color: #eee; }
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.card-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+.card-note {
+  font-size: 12px; color: var(--muted); line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 .price { font-weight: 800; color: var(--accent); }
 .unit-label, .unit-note { font-size: 12px; color: var(--muted); font-weight: 600; }
 .out-of-stock-tag { color: var(--danger); font-weight: 700; font-size: 12px; }
 .price-tbc { color: var(--warn); font-weight: 700; font-size: 13px; }
+
+/* standard product card: image / name / note / stock, actions pinned to bottom */
+.product-card-actions { margin-top: auto; padding-top: 10px; }
+.product-card-price { font-weight: 800; color: var(--accent); font-size: 16px; white-space: nowrap; margin-bottom: 12px; }
+.price-on-request { font-weight: 800; color: var(--warn); font-size: 14px; margin-bottom: 10px; }
+.product-card-qty { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.product-card-qty button {
+  width: 28px; height: 28px; border-radius: 50%; border: none; background: #E6F3EC;
+  color: var(--accent); font-weight: 800; font-size: 16px; flex-shrink: 0;
+}
+.product-card-qty button:disabled { opacity: 0.4; cursor: not-allowed; }
+.product-card-qty span { font-weight: 800; color: var(--ink); font-size: 13.5px; white-space: nowrap; }
+.stock-status::before { content: "●"; margin-right: 5px; font-size: 9px; vertical-align: 1.5px; }
 
 /* kichinjio (butchery-counter) card: choose a weight, then a quantity of it */
 .kichinjio-card .card-body { gap: 8px; }
@@ -229,6 +244,7 @@ main { padding-top: var(--header-h); }
 }
 .btn.btn-outline svg { flex-shrink: 0; width: 15px; height: 15px; }
 .btn.btn-outline:disabled { opacity: 0.45; }
+.btn.btn-outline.btn-block { font-size: 13px; padding: 9px 8px; gap: 6px; margin-top: 0; }
 
 /* badges */
 .badge-row { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
