@@ -1,7 +1,8 @@
-// Talks to the Node/Express backend. In dev, Vite proxies /api and /images
-// to http://localhost:4000 (see vite.config.js). In production, set
-// VITE_API_BASE to the deployed backend's URL.
-const BASE = import.meta.env.VITE_API_BASE || "";
+// Talks to the Node/Express backend through same-origin public routes.
+// In local Vite development, /api and /images are proxied to localhost:4000.
+// On Vercel Services, top-level rewrites route those same paths to the
+// Express service, so the browser never needs an internal service binding.
+const BASE = "";
 
 async function getJSON(path) {
   const res = await fetch(BASE + path);
