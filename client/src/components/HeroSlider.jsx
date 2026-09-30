@@ -58,7 +58,7 @@ export default function HeroSlider({ slides }) {
             alt={s.alt}
             className={`hero-slide-img ${i === active ? "is-active" : ""}`}
             loading={i === 0 ? "eager" : "lazy"}
-            fetchpriority={i === 0 ? "high" : "low"}
+            fetchPriority={i === 0 ? "high" : "low"}
           />
         ))}
       </div>
