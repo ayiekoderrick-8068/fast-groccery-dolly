@@ -89,7 +89,7 @@ export default function Shop() {
       ) : browsingAll ? (
         <>
           {freshPicks.length > 0 && (
-            <ProductRow title="Today's Fresh Picks" items={freshPicks} />
+            <ProductRow title="Today's Fresh Picks" items={freshPicks} showBadges={false} />
           )}
           {popularPicks.length > 0 && (
             <ProductRow title="Popular Products" items={popularPicks} />
@@ -120,14 +120,14 @@ export default function Shop() {
   );
 }
 
-function ProductRow({ title, items, id }) {
+function ProductRow({ title, items, id, showBadges = true }) {
   return (
     <section className="product-row-section" id={id}>
       <h2 className="section-title">{title}</h2>
       <div className="row-scroll">
         {items.map((p) => (
           <div className="row-scroll-item" key={p.id}>
-            <ProductCard product={p} />
+            <ProductCard product={p} showBadges={showBadges} />
           </div>
         ))}
       </div>

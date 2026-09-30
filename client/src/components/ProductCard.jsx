@@ -4,12 +4,12 @@ import { useCart } from "../cart/CartContext";
 import { getBadges, stockStatus, qtyStep, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "./QtyControl";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, showBadges = true }) {
   const { cart, addToCart, setQty } = useCart();
   const qty = cart[product.id] || 0;
   const stock = stockStatus(product);
   const inStock = stock.label !== "Out of Stock";
-  const badges = getBadges(product);
+  const badges = showBadges ? getBadges(product) : [];
   const linkTo = isBundle(product) ? `/bundle/${product.id}` : `/product/${product.id}`;
   const unit = unitLabel(product);
 
