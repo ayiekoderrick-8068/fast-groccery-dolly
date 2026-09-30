@@ -44,7 +44,8 @@ export default function Landing() {
   return (
     <div>
       {/* HERO */}
-      <section className="hero">
+      <section className="hero" style={{ backgroundImage: `url(${imageUrl("/images/hero-bg.jpg")})` }}>
+        <div className="hero-overlay" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>Fresh Food. Easy Ordering. Delivered to You.</h1>
@@ -58,12 +59,6 @@ export default function Landing() {
                 <WhatsAppIcon /> Order on WhatsApp
               </a>
             </div>
-          </div>
-          <div className="hero-collage">
-            <img src="/images/tomatoes.jpg" alt="Fresh tomatoes" />
-            <img src="/images/whole_chicken.svg" alt="Fresh chicken" />
-            <img src="/images/watermelons.jpg" alt="Fresh watermelon" />
-            <img src="/images/irish_potatoes.jpg" alt="Fresh potatoes" />
           </div>
         </div>
       </section>
