@@ -395,56 +395,17 @@ main { padding-top: var(--header-h); }
 .offer-body p { margin: 0; color: var(--text2); font-size: 13px; line-height: 1.5; flex: 1; }
 .offer-body .btn { align-self: flex-start; }
 
-.section-eyebrow {
-  text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 8px;
-}
-.section-subheading { text-align: center; color: var(--text2); font-size: 14.5px; margin: -14px 0 26px; }
+.how-it-works { text-align: center; }
+.how-it-works-image { max-width: 100%; height: auto; border-radius: 18px; display: block; margin: 0 auto; }
 
-.steps-row { display: flex; align-items: flex-start; justify-content: center; gap: 4px; }
-.step-card {
-  background: var(--card); border: 1px solid var(--frame); border-radius: 18px; padding: 22px 18px;
-  text-align: center; flex: 1; min-width: 0; box-shadow: 0 8px 20px rgba(23,63,51,0.05);
+/* The graphic is a fixed-ratio infographic (~3:1) with small text baked
+   in - below the width it was designed for, shrinking it to fit the
+   column would make the text illegible, so it scrolls horizontally
+   at full readable size instead of scaling down. */
+@media (max-width: 720px) {
+  .how-it-works-scroll { overflow-x: auto; margin: 0 -20px; padding: 0 20px; -webkit-overflow-scrolling: touch; }
+  .how-it-works-image { max-width: none; width: 640px; }
 }
-.step-badges { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
-.step-icon-badge {
-  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-  background: linear-gradient(180deg,#27AA7E,#1B8D67); color: #fff;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(31,154,114,0.3);
-}
-.step-number-badge {
-  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; background: var(--bg); border: 1px solid var(--frame);
-  color: var(--ink); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
-}
-
-.step-visual { position: relative; width: 130px; height: 110px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
-.step-visual-blob {
-  position: absolute; inset: 6px; border-radius: 46% 54% 58% 42% / 50% 44% 56% 50%;
-  background: radial-gradient(circle at 35% 30%, #EAF3EE, #DCEEE4);
-}
-.step-visual-img {
-  position: relative; width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 10px 20px rgba(23,63,51,0.18);
-}
-.step-visual-phone {
-  position: relative; width: 64px; height: 92px; border-radius: 14px; background: #123E30;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(23,63,51,0.22);
-}
-.step-visual-phone-screen {
-  width: 52px; height: 78px; border-radius: 9px; background: linear-gradient(180deg,#27AA7E,#1B8D67);
-  display: flex; align-items: center; justify-content: center; color: #fff;
-}
-.step-visual-bubble {
-  position: absolute; top: -6px; right: -14px; width: 26px; height: 20px; border-radius: 8px 8px 8px 2px;
-  background: #fff; box-shadow: 0 4px 10px rgba(23,63,51,0.2);
-}
-.step-visual-spark { position: absolute; width: 10px; height: 3px; border-radius: 2px; background: #E3A857; }
-.step-visual-spark-1 { top: 4px; right: 6px; transform: rotate(-35deg); }
-.step-visual-spark-2 { top: 14px; right: -2px; transform: rotate(-35deg); width: 6px; }
-
-.step-card h3 { margin: 0 0 6px; font-size: 15px; }
-.step-card p { margin: 0; color: var(--text2); font-size: 13px; line-height: 1.5; }
-.step-arrow { flex-shrink: 0; margin-top: 60px; }
 
 .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .benefit-card { background: var(--card); border: 1px solid var(--frame); border-radius: 16px; padding: 18px; }
@@ -462,12 +423,6 @@ main { padding-top: var(--header-h); }
 @media (max-width: 900px) {
   .offer-grid { grid-template-columns: 1fr 1fr; }
   .benefits-grid { grid-template-columns: 1fr 1fr; }
-  .steps-row { flex-wrap: wrap; }
-  .step-card { flex: 1 1 calc(50% - 8px); min-width: 220px; }
-  .step-arrow { display: none; }
-}
-@media (max-width: 520px) {
-  .step-card { flex-basis: 100%; }
 }
 @media (max-width: 520px) {
   .hero-copy h1 { font-size: 26px; }
