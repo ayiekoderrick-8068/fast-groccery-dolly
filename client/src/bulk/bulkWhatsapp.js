@@ -37,7 +37,6 @@ export function buildBulkWhatsAppMessage({ reference, items, totals, customer, f
   if (customer.businessName.trim()) L.push(customer.businessName.trim());
   L.push(customer.customerType);
   L.push(customer.phone);
-  if (customer.email.trim()) L.push(customer.email.trim());
   L.push("");
 
   L.push("ORDER:", "");
@@ -50,25 +49,15 @@ export function buildBulkWhatsAppMessage({ reference, items, totals, customer, f
       L.push(qtyLabel(item));
       L.push("Price to be confirmed");
     }
-    if (item.itemNotes?.trim()) L.push("Preference: " + item.itemNotes.trim());
     L.push("");
   });
 
-  L.push("ESTIMATED PRODUCT TOTAL:");
+  L.push("ESTIMATED TOTAL:");
   L.push(fmt(totals.knownTotal));
   if (totals.unpricedCount > 0) {
     L.push("");
     L.push("ITEMS AWAITING PRICE CONFIRMATION:");
     L.push(String(totals.unpricedCount));
-  }
-
-  if (customer.budget) {
-    const budget = Number(customer.budget);
-    const diff = budget - totals.knownTotal;
-    L.push("");
-    L.push("BUDGET:");
-    L.push(fmt(budget));
-    L.push(diff >= 0 ? "Remaining Budget: " + fmt(diff) : "Over Budget: " + fmt(Math.abs(diff)));
   }
 
   L.push("");
@@ -78,24 +67,9 @@ export function buildBulkWhatsAppMessage({ reference, items, totals, customer, f
 
   if (fulfilment.mode === "delivery") {
     L.push("Location:");
-    L.push([fulfilment.location, fulfilment.area].filter(Boolean).join(", "));
-    if (fulfilment.building.trim()) L.push("Building/Business: " + fulfilment.building.trim());
-    if (fulfilment.instructions.trim()) { L.push("Delivery Instructions:"); L.push(fulfilment.instructions.trim()); }
+    L.push(fulfilment.location);
   } else {
     L.push("Pickup location and collection time will be confirmed through WhatsApp.");
-  }
-
-  const preferred = [fulfilment.dateLabel, fulfilment.time].filter(Boolean).join(", ");
-  if (preferred) { L.push(""); L.push("Preferred " + (fulfilment.mode === "delivery" ? "Date" : "Pickup") + ":"); L.push(preferred); }
-
-  L.push("");
-  L.push("ALLOW SUBSTITUTIONS:");
-  L.push(customer.allowSubstitutions ? "Yes" : "No");
-
-  if (customer.frequency && customer.frequency !== "One-time") {
-    L.push("");
-    L.push("ORDER FREQUENCY:");
-    L.push(customer.frequency);
   }
 
   L.push("");
@@ -117,12 +91,6 @@ export function buildBulkWhatsAppMessage({ reference, items, totals, customer, f
     L.push("");
     L.push("Attached list file (please attach separately in this chat):");
     L.push(customer.uploadedFileName);
-  }
-
-  if (customer.notes.trim()) {
-    L.push("");
-    L.push("Additional Notes:");
-    L.push(customer.notes.trim());
   }
 
   L.push("");

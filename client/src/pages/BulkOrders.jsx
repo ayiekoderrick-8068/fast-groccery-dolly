@@ -1,29 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { useSettings, whatsappLink } from "../SettingsContext";
 import { useBulkOrder } from "../bulk/BulkOrderContext";
 import { buildBulkWhatsAppMessage, generateOrderReference } from "../bulk/bulkWhatsapp";
 import { WhatsAppIcon } from "../components/CartDrawer";
-import ChooseProducts from "../components/bulk/ChooseProducts";
-import EnterMyList from "../components/bulk/EnterMyList";
-import UploadPasteList from "../components/bulk/UploadPasteList";
+import BuildOrder from "../components/bulk/BuildOrder";
+import PasteList from "../components/bulk/PasteList";
+import UploadList from "../components/bulk/UploadList";
 import BulkSummaryPanel from "../components/bulk/BulkSummaryPanel";
 import BulkMobileBar from "../components/bulk/BulkMobileBar";
 import BulkCustomerForm from "../components/bulk/BulkCustomerForm";
-import DuplicateMergeModal from "../components/bulk/DuplicateMergeModal";
 
 const TABS = [
-  { key: "choose", label: "Choose Products" },
-  { key: "manual", label: "Enter My List" },
-  { key: "upload", label: "Upload / Paste List" },
+  { key: "build", label: "Build Order" },
+  { key: "paste", label: "Paste List" },
+  { key: "upload", label: "Upload List" },
 ];
 
 const DEFAULT_CUSTOMER = {
-  name: "", businessName: "", phone: "", email: "", customerType: "Home", poReference: "",
+  name: "", businessName: "", phone: "", customerType: "Home", poReference: "",
   needsInvoice: false, invoiceBusinessName: "", kraPin: "", invoiceEmail: "",
-  fulfilmentMode: "delivery", location: "", area: "", building: "", instructions: "",
-  urgency: "today", preferredDate: "", preferredTime: "",
-  frequency: "One-time", budget: "", allowSubstitutions: false, notes: "", uploadedFileName: "",
+  fulfilmentMode: "delivery", location: "", uploadedFileName: "",
 };
 
 export default function BulkOrders() {
@@ -31,10 +28,9 @@ export default function BulkOrders() {
   const { items, totals, addItem, addManyItems, updateItem, removeItem, clearOrder, findDuplicate, mergeInto } = useBulkOrder();
 
   const [products, setProducts] = useState([]);
-  const [tab, setTab] = useState("choose");
+  const [tab, setTab] = useState("build");
   const [customer, setCustomer] = useState(DEFAULT_CUSTOMER);
   const [errors, setErrors] = useState({});
-  const [pendingDuplicate, setPendingDuplicate] = useState(null); // { draft, existing }
   const [importNotice, setImportNotice] = useState("");
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [sent, setSent] = useState(null); // { url, reference }
@@ -46,24 +42,9 @@ export default function BulkOrders() {
 
   const heroWaHref = whatsappLink(wholesaleWhatsappNumber, "Hello Fast Frosty Supplies, I'd like to enquire about a bulk order.");
 
-  function handleAddDraft(draft) {
-    const existing = findDuplicate(draft);
-    if (existing) {
-      setPendingDuplicate({ draft, existing });
-      return;
-    }
-    addItem(draft);
-  }
-
-  function confirmMerge() {
-    mergeInto(pendingDuplicate.existing.id, pendingDuplicate.draft.quantity);
-    setPendingDuplicate(null);
-  }
-  function confirmAddSeparately() {
-    addItem(pendingDuplicate.draft);
-    setPendingDuplicate(null);
-  }
-
+  // Used by Paste List / Upload List: matches against existing rows and
+  // merges quantities automatically (with a notice) rather than asking the
+  // user to confirm every single merge during a bulk import.
   function handleImport(drafts, unsupportedFileName) {
     if (unsupportedFileName) {
       setCustomer((c) => ({ ...c, uploadedFileName: unsupportedFileName }));
@@ -85,10 +66,12 @@ export default function BulkOrders() {
     }
     if (toAdd.length) addManyItems(toAdd);
     setImportNotice(`Imported ${drafts.length} item${drafts.length === 1 ? "" : "s"}${mergedCount ? ` (${mergedCount} merged with existing items)` : ""}.`);
-    setTab("manual");
+    setTab("build");
     setTimeout(() => setImportNotice(""), 6000);
   }
 
+  // Used by Build Order: flags a row that duplicates an earlier row (same
+  // product + unit) so the table can offer a one-click merge.
   function findDuplicateRow(item) {
     const idx = items.findIndex((it) => it.id === item.id);
     for (let i = 0; i < idx; i++) {
@@ -101,7 +84,7 @@ export default function BulkOrders() {
   }
 
   function addBlankRow() {
-    addItem({ productId: null, customName: "", quantity: 1, unit: "kg", matchedProduct: null, itemNotes: "" });
+    addItem({ productId: null, customName: "", quantity: 1, unit: "kg", matchedProduct: null });
   }
 
   function scrollToDetails() {
@@ -112,19 +95,11 @@ export default function BulkOrders() {
     const errs = {};
     if (!customer.name.trim()) errs.name = "Please enter your full name.";
     if (!customer.phone.trim()) errs.phone = "Please enter your phone number.";
-    if (customer.fulfilmentMode === "delivery") {
-      if (!customer.location.trim()) errs.location = "Please enter a delivery location.";
-      if (!customer.area.trim()) errs.area = "Please enter an area or town.";
+    if (customer.fulfilmentMode === "delivery" && !customer.location.trim()) {
+      errs.location = "Please enter a delivery location.";
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
-  }
-
-  function urgencyLabel() {
-    if (customer.urgency === "today") return "Today";
-    if (customer.urgency === "tomorrow") return "Tomorrow";
-    if (customer.preferredDate) return new Date(customer.preferredDate).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-    return "";
   }
 
   function handleSend() {
@@ -137,22 +112,12 @@ export default function BulkOrders() {
       items,
       totals,
       customer,
-      fulfilment: {
-        mode: customer.fulfilmentMode,
-        location: customer.location,
-        area: customer.area,
-        building: customer.building,
-        instructions: customer.instructions,
-        dateLabel: urgencyLabel(),
-        time: customer.preferredTime,
-      },
+      fulfilment: { mode: customer.fulfilmentMode, location: customer.location },
     });
     const url = whatsappLink(wholesaleWhatsappNumber, message);
     setSent({ url, reference });
     window.open(url, "_blank", "noopener,noreferrer");
   }
-
-  const itemsForList = useMemo(() => items, [items]);
 
   if (sent) {
     return (
@@ -194,10 +159,9 @@ export default function BulkOrders() {
             {importNotice && <div className="bulk-import-notice">{importNotice}</div>}
 
             <div className="bulk-tab-panel">
-              {tab === "choose" && <ChooseProducts products={products} onAdd={handleAddDraft} />}
-              {tab === "manual" && (
-                <EnterMyList
-                  items={itemsForList}
+              {tab === "build" && (
+                <BuildOrder
+                  items={items}
                   products={products}
                   onUpdate={updateItem}
                   onRemove={removeItem}
@@ -205,7 +169,8 @@ export default function BulkOrders() {
                   findDuplicateRow={findDuplicateRow}
                 />
               )}
-              {tab === "upload" && <UploadPasteList products={products} onImport={handleImport} />}
+              {tab === "paste" && <PasteList products={products} onImport={handleImport} />}
+              {tab === "upload" && <UploadList products={products} onImport={handleImport} />}
             </div>
 
             {items.length > 0 && (
@@ -233,22 +198,13 @@ export default function BulkOrders() {
 
           <aside className="bulk-sidebar">
             <div className="bulk-sidebar-sticky">
-              <BulkSummaryPanel items={items} totals={totals} budget={customer.budget} onRemove={removeItem} onContinue={scrollToDetails} />
+              <BulkSummaryPanel items={items} totals={totals} onRemove={removeItem} onContinue={scrollToDetails} />
             </div>
           </aside>
         </div>
       </div>
 
-      <BulkMobileBar items={items} totals={totals} budget={customer.budget} onRemove={removeItem} onContinue={scrollToDetails} />
-
-      {pendingDuplicate && (
-        <DuplicateMergeModal
-          existingName={pendingDuplicate.existing.customName}
-          onMerge={confirmMerge}
-          onAddSeparately={confirmAddSeparately}
-          onCancel={() => setPendingDuplicate(null)}
-        />
-      )}
+      <BulkMobileBar items={items} totals={totals} onRemove={removeItem} onContinue={scrollToDetails} />
     </div>
   );
 }

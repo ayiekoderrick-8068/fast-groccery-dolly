@@ -2,7 +2,7 @@ import { useState } from "react";
 import { fmt } from "../../api";
 import BulkSummaryPanel from "./BulkSummaryPanel";
 
-export default function BulkMobileBar({ items, totals, budget, onRemove, onContinue }) {
+export default function BulkMobileBar({ items, totals, onRemove, onContinue }) {
   const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
 
@@ -24,7 +24,6 @@ export default function BulkMobileBar({ items, totals, budget, onRemove, onConti
               <BulkSummaryPanel
                 items={items}
                 totals={totals}
-                budget={budget}
                 onRemove={onRemove}
                 onContinue={() => { setOpen(false); onContinue(); }}
                 continueLabel="Continue to Details"

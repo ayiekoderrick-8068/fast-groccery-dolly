@@ -54,14 +54,14 @@ export function parseLine(line) {
   return { name: text, quantity: 1, unit: "" };
 }
 
-// A CSV line "Tomatoes, 20, kg" or "Tomatoes,20,kg,Firm tomatoes".
+// A CSV line "Tomatoes, 20, kg".
 export function parseCsvLine(line) {
   const cols = line.split(",").map((c) => c.trim()).filter(Boolean);
   if (cols.length < 2) return parseLine(line);
-  const [name, qty, unit, notes] = cols;
+  const [name, qty, unit] = cols;
   const quantity = parseFloat(qty);
   if (Number.isNaN(quantity)) return parseLine(line);
-  return { name, quantity, unit: (unit || "").toLowerCase(), itemNotes: notes || "" };
+  return { name, quantity, unit: (unit || "").toLowerCase() };
 }
 
 // Turns raw pasted/uploaded text into editable bulk-order item drafts,
@@ -79,10 +79,8 @@ export function parseListToItems(text, products) {
       customName: matched ? matched.name : parsed.name,
       quantity: parsed.quantity > 0 ? parsed.quantity : 1,
       unit,
-      unitPrice: matched ? matched.price : null,
       matchedProduct: matched || null,
       priceStatus: matched ? "known" : "to-confirm",
-      itemNotes: parsed.itemNotes || "",
     };
   });
 }

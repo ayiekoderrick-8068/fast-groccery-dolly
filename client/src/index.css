@@ -514,52 +514,35 @@ main { padding-top: var(--header-h); }
 .bulk-tab-panel { margin-top: 16px; }
 .bulk-import-notice { font-size: 13px; color: var(--accent); background: #E6F3EC; padding: 10px 12px; border-radius: 12px; margin-top: 12px; }
 
-/* choose products */
-.bulk-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
-.bulk-pick-card { background: var(--card); border: 1px solid var(--frame); border-radius: 16px; overflow: hidden; }
-.bulk-pick-image { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; display: block; }
-.bulk-pick-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.bulk-pick-name { font-weight: 700; font-size: 13.5px; }
-.bulk-pick-price { font-size: 12.5px; color: var(--muted); margin-top: -6px; }
-.bulk-pick-total { font-size: 12.5px; color: var(--text2); }
-
-/* quantity input */
-.bulk-qty-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-.bulk-qty-chip { border: 1px solid var(--frame); background: var(--bg); border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700; color: var(--ink); }
-.bulk-qty-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.bulk-qty-input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 10px; font-size: 13px; font-family: inherit; }
-.bulk-qty-lg .bulk-qty-chip { padding: 5px 12px; font-size: 13px; }
-.bulk-qty-lg .bulk-qty-input { padding: 9px 12px; font-size: 14px; }
-
-/* enter my list table */
-.bulk-list-table { margin-top: 16px; }
-.bulk-list-head, .bulk-list-row {
-  display: grid; grid-template-columns: 2fr 1.3fr .9fr .9fr .9fr .9fr 30px;
-  gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--frame);
+/* Build Order: one compact table - Product | Qty | Unit | Total | Remove.
+   No product cards, no visible unit-price column - speed over detail. */
+.bo-table { margin-top: 14px; }
+.bo-head, .bo-row {
+  display: grid; grid-template-columns: 2.4fr .8fr .8fr 1fr 28px;
+  gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--frame);
 }
-.bulk-list-head { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 800; border-bottom: 2px solid var(--frame); }
-.bulk-list-cell { font-size: 13.5px; padding-top: 4px; }
-.bulk-list-name-cell { position: relative; }
-.bulk-list-name-cell input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; }
-.bulk-list-notes { margin-top: 6px; font-size: 12px !important; color: var(--text2); }
-.bulk-list-cell select { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 8px; font-size: 13px; font-family: inherit; }
-.bulk-autocomplete {
+.bo-head { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 800; border-bottom: 2px solid var(--frame); }
+.bo-cell { font-size: 13.5px; }
+.bo-name-cell { position: relative; }
+.bo-name-cell input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 10px; font-size: 13.5px; font-family: inherit; }
+.bo-qty-input { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; }
+.bo-cell select { width: 100%; border: 1px solid var(--frame); border-radius: 10px; padding: 6px 6px; font-size: 12.5px; font-family: inherit; }
+.bo-unit-text { color: var(--text2); font-size: 13px; }
+.bo-total-cell { font-weight: 700; }
+.bo-tbc { font-weight: 600; color: var(--warn); font-size: 12px; }
+.bo-autocomplete {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin-top: 4px;
   background: var(--card); border: 1px solid var(--frame); border-radius: 12px; box-shadow: 0 10px 26px rgba(23,63,51,0.14);
   overflow: hidden;
 }
-.bulk-autocomplete button { display: block; width: 100%; text-align: left; padding: 9px 12px; font-size: 13px; background: none; border: none; }
-.bulk-autocomplete button:hover { background: var(--bg); }
+.bo-autocomplete button { display: block; width: 100%; text-align: left; padding: 9px 12px; font-size: 13px; background: none; border: none; }
+.bo-autocomplete button:hover { background: var(--bg); }
 .bulk-duplicate-hint { font-size: 11.5px; color: var(--warn); margin-top: 5px; }
 .bulk-linklike { background: none; border: none; padding: 0; color: var(--accent); font-weight: 700; font-size: inherit; text-decoration: underline; }
-.bulk-status { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-.bulk-status-matched { background: #E6F3EC; color: var(--accent); }
-.bulk-status-unmatched { background: #FBEFE0; color: var(--warn); }
 .bulk-remove { background: none; border: none; color: var(--danger); font-size: 20px; line-height: 1; padding: 0; }
 .bulk-clear-confirm { font-size: 13px; color: var(--text2); }
 
 /* upload / paste */
-.bulk-upload-block { margin-bottom: 22px; }
 .form-field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .bulk-paste-textarea {
   width: 100%; border: 1px solid var(--frame); border-radius: 12px; padding: 12px 14px;
@@ -586,9 +569,9 @@ main { padding-top: var(--header-h); }
 @media (max-width: 980px) {
   .bulk-layout { grid-template-columns: 1fr; }
   .bulk-sidebar { display: none; }
-  .bulk-list-head { display: none; }
-  .bulk-list-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
-  .bulk-list-cell::before { content: attr(data-label); display: block; font-size: 10.5px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 2px; }
+  .bo-head { display: none; }
+  .bo-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+  .bo-cell::before { content: attr(data-label); display: block; font-size: 10.5px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 2px; }
 }
 
 /* mobile sticky bar + bottom sheet */
