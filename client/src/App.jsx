@@ -1,7 +1,10 @@
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
-import Home from "./pages/Home";
+import Landing from "./pages/Landing";
+import Shop from "./pages/Shop";
 import ProductPage from "./pages/ProductPage";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import CartDrawer from "./components/CartDrawer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import Footer from "./components/Footer";
@@ -12,9 +15,12 @@ export default function App() {
       <Header />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/bundle/:id" element={<ProductPage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<div className="container empty-state">Page not found.</div>} />
         </Routes>
       </main>

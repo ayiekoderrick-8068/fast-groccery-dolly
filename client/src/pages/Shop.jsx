@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import ProductCard from "../components/ProductCard";
 import WholesaleSection from "../components/WholesaleSection";
@@ -10,9 +11,11 @@ const SORTS = [
   { value: "newest", label: "Newest" },
 ];
 
-export default function Home() {
+export default function Shop() {
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
   const [categories, setCategories] = useState(["All"]);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("popular");
   const [products, setProducts] = useState([]);
@@ -23,6 +26,13 @@ export default function Home() {
     api.categories().then(setCategories).catch(() => {});
     api.bundles().then(setBundles).catch(() => {});
   }, []);
+
+  // Arriving from a landing-page link like /shop#wholesale or /shop#bundles.
+  useEffect(() => {
+    if (!location.hash) return;
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 200);
+  }, [location.hash, loading]);
 
   useEffect(() => {
     setLoading(true);
@@ -85,7 +95,7 @@ export default function Home() {
             <ProductRow title="Popular Products" items={popularPicks} />
           )}
           {bundles.length > 0 && (
-            <ProductRow title="Produce Bundles" items={bundles} />
+            <ProductRow title="Produce Bundles" items={bundles} id="bundles" />
           )}
 
           {grouped.map(([cat, items]) => (
@@ -110,9 +120,9 @@ export default function Home() {
   );
 }
 
-function ProductRow({ title, items }) {
+function ProductRow({ title, items, id }) {
   return (
-    <section className="product-row-section">
+    <section className="product-row-section" id={id}>
       <h2 className="section-title">{title}</h2>
       <div className="row-scroll">
         {items.map((p) => (

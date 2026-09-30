@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { api, fetchItem, imageUrl, fmt, onSale, priceOf } from "../api";
 import { useCart } from "../cart/CartContext";
-import { getBadges, stockStatus, qtyStep, minQty, unitLabel, isBundle } from "../lib/product";
+import { getBadges, stockStatus, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "../components/QtyControl";
 import ProductCard from "../components/ProductCard";
 
