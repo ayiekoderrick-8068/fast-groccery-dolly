@@ -16,12 +16,15 @@ export const PAGES = {
   about: {
     title: "About Us",
     body:
-      "Fast Frosty Supplies is a food supply platform designed to make ordering fresh food easier. " +
-      "Customers browse available produce, meat and poultry, prepare their order online, and " +
-      "communicate directly with us through WhatsApp for final confirmation and delivery.\n\n" +
-      "We work directly with local farmers and suppliers in and around Eldoret to keep food fresh " +
-      "and prices fair, for households as well as restaurants, hotels, shops and offices that need " +
-      "regular or bulk supplies.",
+      "Fast Frosty Supplies makes it easier for homes and businesses to order fresh food in one " +
+      "convenient place. Customers can browse fresh produce, meat and poultry, build their order " +
+      "online, and send it directly to us through WhatsApp for confirmation, payment details and " +
+      "delivery arrangements.\n\n" +
+      "We work with local farmers, butchers and trusted suppliers in and around Eldoret to provide " +
+      "fresh, quality food at fair prices. Whether you are shopping for your household, restaurant, " +
+      "hotel, shop, office or placing a bulk order, our goal is to make the process simple, reliable " +
+      "and convenient.\n\n" +
+      "Fresh food. Simple ordering. Reliable supply.",
   },
   contact: {
     title: "Contact",
