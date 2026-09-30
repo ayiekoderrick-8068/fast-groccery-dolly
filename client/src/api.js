@@ -1,10 +1,11 @@
 // Talks to the Node/Express backend. In dev, Vite proxies /api and /images
-// to http://localhost:4000 (see vite.config.js). Client and server deploy
-// as two separate Vercel projects, so in production set VITE_API_BASE (on
-// the client project) to the server project's URL, e.g.
-// https://fast-frosty-server.vercel.app - the server already sends
-// permissive CORS headers. /images is served directly by the client itself
-// (see client/public/images) and never needs this base.
+// to http://localhost:4000 (see vite.config.js). In production, client and
+// server deploy as one Vercel project made of two Services (see root
+// vercel.json): a top-level rewrite routes /api same-origin to the server
+// service, so VITE_API_BASE is left unset and defaults to "". It exists as
+// an escape hatch only, in case the API is ever split into its own
+// deployment again. /images is served directly by the client service
+// itself (see client/public/images) and never needs this base either way.
 const BASE = import.meta.env.VITE_API_BASE || "";
 
 async function getJSON(path) {

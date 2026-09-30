@@ -72,37 +72,43 @@ environment variables so the number is never hardcoded in the UI:
 
 ## Deploying on Vercel
 
-Vercel's multi-service `vercel.json` ("services" key) is a beta feature that
-requires account permission to take effect - without it, Vercel silently
-falls back to a plain single-service deploy and both `/api/*` and any
-client-side route other than `/` 404. Until that's available, this repo
-deploys as **two separate Vercel projects** from the same GitHub repo, which
-is Vercel's standard (non-beta) way to deploy a monorepo:
+This repository is configured as **one Vercel project made of two Services**
+(root `vercel.json`):
 
-1. **`client` project** — Root Directory set to `client/` in the Vercel
-   dashboard. Vite/React, zero-config. `client/vercel.json` adds the SPA
-   fallback rewrite (`/(.*) → /index.html`) so React Router routes like
-   `/shop` work on direct navigation/refresh.
-2. **`server` project** — a second Vercel project pointed at the same repo,
-   Root Directory set to `server/`. Express, zero-config (Vercel detects
-   `index.js` and deploys it as a single Vercel Function) - no `vercel.json`
-   needed there.
+- `client` — Vite/React frontend from `client/`, mounted at `/`
+- `server` — Express API from `server/`, mounted at `/api`
 
-The server already sends permissive CORS headers, so the client project
-just needs one environment variable pointing at it:
+**Important:** when importing the repo (or reconfiguring an existing
+project), Vercel detects both apps and asks whether to import them as
+standalone projects or grouped as Services - you must choose **Services**.
+Adding a `services`-shaped `vercel.json` to a project that was already
+created as a standalone (non-Services) project does not retroactively turn
+it into a Services project; it has to be created/reconfigured as Services
+from that import screen for the `vercel.json` routing to take effect at all.
 
-- `VITE_API_BASE` (client project only) — the server project's URL, e.g.
-  `https://fast-frosty-server.vercel.app` (no trailing slash)
+Public routing is handled by the top-level `rewrites` in `vercel.json`:
 
-And these on the server project:
+- `/api/*` → `server`
+- everything else → `client`
+
+The `client` service has its own nested `rewrites` (SPA fallback to
+`/index.html`) so React Router routes like `/shop` work on direct
+navigation/refresh.
+
+The browser uses same-origin URLs for `/api`, so no frontend API-base
+environment variable is required (`VITE_API_BASE` exists in the client code
+as an escape hatch only, for if the API is ever split into its own
+deployment again).
+
+Product images are served from `client/public/images/` (Vercel's Express
+runtime ignores `express.static`, so the server can't serve them in
+production) - there's deliberately no `/images/*` rewrite to the server.
+
+Set these Vercel environment variables as needed:
 
 - `WHATSAPP_NUMBER`
 - `WHOLESALE_WHATSAPP_NUMBER` (optional; defaults to `WHATSAPP_NUMBER`)
 - `DELIVERY_FEE` (optional)
 
-Product images are unaffected by `VITE_API_BASE` - they're always requested
-same-origin from the client project itself, never proxied to the server.
-
-Local development is unaffected - keep using the existing two-terminal
-setup (`npm run dev` in `server/`, `npm run dev` in `client/`), which relies
-on Vite's dev proxy rather than either project's Vercel config.
+Local development can still use the existing two-terminal setup, or
+`vercel dev` to run both services together.
