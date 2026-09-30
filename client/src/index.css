@@ -322,7 +322,7 @@ main { padding-top: var(--header-h); }
   margin-top: calc(-1 * var(--header-h));
   /* fixed (not min-) height: the arrows are positioned at 50% of this box,
      so it must stay a known value regardless of how much text a slide has */
-  height: 700px;
+  height: 560px;
   display: flex;
   align-items: center;
   background-color: #123E30; /* shows while photos load */
@@ -363,7 +363,7 @@ main { padding-top: var(--header-h); }
 .hero-dot.is-active { background: #fff; width: 22px; border-radius: 5px; transition: width .2s ease; }
 
 @media (max-width: 900px) {
-  .hero { height: 600px; }
+  .hero { height: 500px; }
 }
 /* Below this width the hero text spans the full column, right where the
    arrows would sit vertically-centered - swipe + dots take over instead. */
@@ -371,7 +371,7 @@ main { padding-top: var(--header-h); }
   .hero-arrow { display: none; }
 }
 @media (max-width: 520px) {
-  .hero { height: 560px; }
+  .hero { height: 460px; }
 }
 
 .section-block { padding: 44px 0; }

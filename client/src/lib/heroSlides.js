@@ -23,7 +23,7 @@ export const HERO_SLIDES = [
   {
     id: "fruits",
     image: "/images/slide-fruits.jpg",
-    alt: "Assorted fresh fruits including watermelon, banana, pineapple and strawberries",
+    alt: "Bananas, oranges and watermelon at an open-air African fruit market stall",
     headline: "Fresh Fruits for Every Day",
     text: "Choose from a variety of fresh fruits for your home, business or weekly shopping.",
     buttons: [{ label: "Shop Fruits", kind: "link", to: CATEGORY("Fruits") }],
@@ -39,9 +39,9 @@ export const HERO_SLIDES = [
   {
     id: "meat",
     image: "/images/slide-meat.jpg",
-    alt: "Fresh cut of beef on a butcher's board",
+    alt: "Fresh raw chicken pieces on a wooden board with tomatoes, carrots and okra",
     headline: "Fresh Meat & Poultry",
-    text: "Order meat and poultry for your home, restaurant, hotel or business.",
+    text: "Order fresh meat and poultry for your home, restaurant, hotel or business.",
     buttons: [{ label: "Shop Meat & Poultry", kind: "link", to: CATEGORY("Meat & Poultry") }],
   },
   {
