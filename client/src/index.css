@@ -497,12 +497,38 @@ main { padding-top: var(--header-h); }
 .static-page { padding: 40px 0 60px; max-width: 700px; }
 .page-title { font-size: 26px; margin: 0 0 16px; }
 .page-body { white-space: pre-line; color: var(--text2); line-height: 1.7; margin-bottom: 22px; }
-.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-.contact-card { background: var(--card); border: 1px solid var(--frame); border-radius: 16px; padding: 18px; }
-.contact-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 800; margin-bottom: 10px; }
-.contact-value { font-weight: 700; }
-@media (max-width: 620px) {
-  .contact-cards { grid-template-columns: 1fr; }
+.contact-hero {
+  background: var(--card); border: 1px solid var(--frame); border-radius: 28px;
+  padding: 40px 44px; box-shadow: 0 16px 40px rgba(23,63,51,0.06);
+}
+.contact-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.contact-hero-intro { max-width: 560px; }
+.contact-hero-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.contact-hero-title { font-size: 34px; font-weight: 800; color: var(--ink); margin: 0 0 12px; }
+.contact-hero-text { margin: 0; color: var(--text2); line-height: 1.6; font-size: 15px; }
+.contact-hero-whatsapp {
+  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+  background: #DCF3E5; color: var(--ink); font-weight: 800; font-size: 15px;
+  padding: 16px 26px; border-radius: 999px; white-space: nowrap;
+}
+.contact-hero-whatsapp-icon {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--whatsapp);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+}
+.contact-hero-divider { border-top: 1px solid var(--frame); margin: 32px 0 26px; }
+.contact-hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.contact-hero-item { display: flex; align-items: center; gap: 14px; }
+.contact-hero-icon {
+  width: 40px; height: 40px; border-radius: 50%; background: #DCF3E5; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.contact-hero-label { font-weight: 800; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+.contact-hero-value { color: var(--text2); font-size: 13.5px; }
+@media (max-width: 900px) {
+  .contact-hero { padding: 28px; }
+  .contact-hero-top { flex-direction: column; align-items: flex-start; }
+  .contact-hero-whatsapp { width: 100%; justify-content: center; }
+  .contact-hero-grid { grid-template-columns: 1fr; gap: 18px; }
 }
 
 /* ---------- bulk orders page ---------- */
