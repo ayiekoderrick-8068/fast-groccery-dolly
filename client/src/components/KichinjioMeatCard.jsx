@@ -2,6 +2,16 @@ import { useState } from "react";
 import { imageUrl, fmt, makeWeightVariantId } from "../api";
 import { useCart } from "../cart/CartContext";
 
+function CartIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1" />
+      <circle cx="20" cy="21" r="1" />
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+    </svg>
+  );
+}
+
 // The 5 kichinjio (butchery-counter) products are sold by a fixed set of
 // weight options rather than a free quantity - one card per product, a
 // weight chosen from chips, then a quantity of that weight-portion. Kept
@@ -71,7 +81,9 @@ export default function KichinjioMeatCard({ product }) {
               <span>{qty}</span>
               <button onClick={() => setLocalQty((q) => q + 1)} disabled={!selected}>+</button>
             </div>
-            <button className="btn btn-sm" disabled={!selected} onClick={handleAdd}>Add to Cart</button>
+            <button className="btn btn-outline" disabled={!selected} onClick={handleAdd}>
+              <CartIcon /> Add to Cart
+            </button>
           </div>
         )}
       </div>

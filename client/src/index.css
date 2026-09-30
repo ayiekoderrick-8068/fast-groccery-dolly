@@ -218,7 +218,17 @@ main { padding-top: var(--header-h); }
 .kichinjio-chip { border: 1px solid var(--frame); background: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .kichinjio-chip.active { background: linear-gradient(180deg,#27AA7E,#1B8D67); border-color: transparent; color: #fff; }
 .kichinjio-selected { font-size: 12px; color: var(--text2); }
-.kichinjio-qty-add { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.kichinjio-qty-add { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--frame); }
+.kichinjio-qty-add .stepper { gap: 4px; }
+.kichinjio-qty-add .stepper button { background: #E6F3EC; width: 24px; height: 24px; font-size: 14px; }
+.kichinjio-qty-add .stepper span { color: var(--ink); min-width: 16px; font-size: 12px; }
+.btn.btn-outline {
+  flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  background: transparent; border: 1.5px solid var(--accent); color: var(--accent);
+  box-shadow: none; white-space: nowrap; padding: 8px 10px; font-size: 12.5px;
+}
+.btn.btn-outline svg { flex-shrink: 0; width: 15px; height: 15px; }
+.btn.btn-outline:disabled { opacity: 0.45; }
 
 /* badges */
 .badge-row { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
