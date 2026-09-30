@@ -1,0 +1,935 @@
+[
+  {
+    "id": "irish_potatoes",
+    "name": "Irish Potatoes",
+    "category": "Roots & Tubers",
+    "description": "Irish Potatoes, sold in sacks & buckets. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 200,
+    "discountPrice": null,
+    "image": "/images/irish_potatoes.jpg",
+    "stock": 99,
+    "unit": "sack",
+    "note": "sold in sacks & buckets",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "irish potato",
+      "irish potatoes",
+      "potatoes",
+      "potato"
+    ]
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "category": "Vegetables",
+    "description": "Garlic, per kg, or per piece @ Ksh 20. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 20,
+    "discountPrice": null,
+    "image": "/images/garlic.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 20",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "garlic"
+    ]
+  },
+  {
+    "id": "ripe_banana",
+    "name": "Ripe Banana",
+    "category": "Fruits",
+    "description": "Ripe Banana, sold also in bunches. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 200,
+    "discountPrice": null,
+    "image": "/images/ripe_banana.jpg",
+    "stock": 99,
+    "unit": "bunch",
+    "note": "sold also in bunches",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "ripe banana",
+      "bananas",
+      "banana"
+    ]
+  },
+  {
+    "id": "garden_peas",
+    "name": "Garden Peas",
+    "category": "Vegetables",
+    "description": "Garden Peas, sold shelled, by the kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/garden_peas.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sold shelled, by the kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "garden peas",
+      "peas",
+      "pea"
+    ]
+  },
+  {
+    "id": "tomatoes",
+    "name": "Tomatoes",
+    "category": "Vegetables",
+    "description": "Tomatoes, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 120,
+    "discountPrice": null,
+    "image": "/images/tomatoes.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "tomatoes",
+      "tomato"
+    ]
+  },
+  {
+    "id": "red_onions",
+    "name": "Red Onions",
+    "category": "Vegetables",
+    "description": "Red Onions, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 120,
+    "discountPrice": null,
+    "image": "/images/red_onions.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "red onions",
+      "red onion",
+      "onions",
+      "onion"
+    ]
+  },
+  {
+    "id": "sweet_potatoes",
+    "name": "Sweet Potatoes",
+    "category": "Roots & Tubers",
+    "description": "Sweet Potatoes, sales from Ksh 100. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/sweet_potatoes.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales from Ksh 100",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "sweet potatoes",
+      "sweet potato"
+    ]
+  },
+  {
+    "id": "arrow_roots",
+    "name": "Arrow Roots",
+    "category": "Roots & Tubers",
+    "description": "Arrow Roots, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/arrow_roots.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "arrow roots",
+      "arrow root",
+      "arrowroots",
+      "arrowroot",
+      "nduma"
+    ]
+  },
+  {
+    "id": "watermelons",
+    "name": "Watermelons",
+    "category": "Fruits",
+    "description": "Watermelons, sales per head. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 200,
+    "discountPrice": null,
+    "image": "/images/watermelons.jpg",
+    "stock": 99,
+    "unit": "head",
+    "note": "sales per head",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "watermelons",
+      "watermelon",
+      "melon"
+    ]
+  },
+  {
+    "id": "pineapples",
+    "name": "Pineapples",
+    "category": "Fruits",
+    "description": "Pineapples, priced by size, per head. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/pineapples.jpg",
+    "stock": 99,
+    "unit": "head",
+    "note": "priced by size, per head",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "pineapples",
+      "pineapple"
+    ]
+  },
+  {
+    "id": "strawberries",
+    "name": "Strawberries",
+    "category": "Fruits",
+    "description": "Strawberries, sales from 250g pack. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 300,
+    "discountPrice": null,
+    "image": "/images/strawberries.jpg",
+    "stock": 99,
+    "unit": "pack",
+    "note": "sales from 250g pack",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "strawberries",
+      "strawberry"
+    ]
+  },
+  {
+    "id": "white_passion",
+    "name": "White Passion",
+    "category": "Fruits",
+    "description": "White Passion, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 250,
+    "discountPrice": null,
+    "image": "/images/white_passion.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "white passion"
+    ]
+  },
+  {
+    "id": "chilli",
+    "name": "Green/Red Chilli",
+    "category": "Vegetables",
+    "description": "Green/Red Chilli, per kg, from as low as Ksh 10. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 130,
+    "discountPrice": null,
+    "image": "/images/chilli.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, from as low as Ksh 10",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "chilli",
+      "chili",
+      "chillies",
+      "hoho"
+    ]
+  },
+  {
+    "id": "pawpaw",
+    "name": "Pawpaw",
+    "category": "Fruits",
+    "description": "Pawpaw, sales per piece. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/pawpaw.jpg",
+    "stock": 99,
+    "unit": "piece",
+    "note": "sales per piece",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "pawpaw",
+      "papaya"
+    ]
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "category": "Vegetables",
+    "description": "Broccoli, sold per kg & head size. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/broccoli.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sold per kg & head size",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "broccoli"
+    ]
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "category": "Vegetables",
+    "description": "Cauliflower, sold per kg & head size. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/cauliflower.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sold per kg & head size",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "cauliflower"
+    ]
+  },
+  {
+    "id": "mangoes",
+    "name": "Mangoes",
+    "category": "Fruits",
+    "description": "Mangoes, sales per piece. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 30,
+    "discountPrice": null,
+    "image": "/images/mangoes.jpg",
+    "stock": 99,
+    "unit": "piece",
+    "note": "sales per piece",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "mangoes",
+      "mangos",
+      "mango"
+    ]
+  },
+  {
+    "id": "egg_plant",
+    "name": "Egg Plant",
+    "category": "Vegetables",
+    "description": "Egg Plant, per kg, or per piece @ Ksh 30. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 180,
+    "discountPrice": null,
+    "image": "/images/egg_plant.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 30",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "egg plant",
+      "eggplant",
+      "brinjal",
+      "aubergine"
+    ]
+  },
+  {
+    "id": "okra",
+    "name": "Okra",
+    "category": "Vegetables",
+    "description": "Okra, sold in kgs. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 250,
+    "discountPrice": null,
+    "image": "/images/okra.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sold in kgs",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "okra",
+      "ladies finger"
+    ]
+  },
+  {
+    "id": "green_apple",
+    "name": "Green Apple",
+    "category": "Fruits",
+    "description": "Green Apple, sales per piece. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 60,
+    "discountPrice": null,
+    "image": "/images/green_apple.jpg",
+    "stock": 99,
+    "unit": "piece",
+    "note": "sales per piece",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "green apple",
+      "green apples"
+    ]
+  },
+  {
+    "id": "red_apples",
+    "name": "Red Apples",
+    "category": "Fruits",
+    "description": "Red Apples, sales in pieces. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/red_apples.jpg",
+    "stock": 99,
+    "unit": "piece",
+    "note": "sales in pieces",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "red apples",
+      "red apple",
+      "apples",
+      "apple"
+    ]
+  },
+  {
+    "id": "lemons",
+    "name": "Lemons",
+    "category": "Fruits",
+    "description": "Lemons, sales per kg and in pieces. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 120,
+    "discountPrice": null,
+    "image": "/images/lemons.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg and in pieces",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "lemons",
+      "lemon"
+    ]
+  },
+  {
+    "id": "plantain",
+    "name": "Plantain",
+    "category": "Fruits",
+    "description": "Plantain, sales in kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 250,
+    "discountPrice": null,
+    "image": "/images/plantain.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales in kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "plantain",
+      "plantains"
+    ]
+  },
+  {
+    "id": "matoke",
+    "name": "Unripe Bananas (Matoke)",
+    "category": "Fruits",
+    "description": "Unripe Bananas (Matoke), sales per kg and in pieces. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 250,
+    "discountPrice": null,
+    "image": "/images/matoke.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg and in pieces",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "matoke",
+      "unripe bananas",
+      "unripe banana",
+      "green bananas",
+      "green banana"
+    ]
+  },
+  {
+    "id": "dhania",
+    "name": "Dhania",
+    "category": "Herbs & Greens",
+    "description": "Dhania, sales per bunch. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 30,
+    "discountPrice": null,
+    "image": "/images/dhania.jpg",
+    "stock": 99,
+    "unit": "bunch",
+    "note": "sales per bunch",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "dhania",
+      "coriander",
+      "cilantro"
+    ]
+  },
+  {
+    "id": "rosemary",
+    "name": "Rosemary",
+    "category": "Herbs & Greens",
+    "description": "Rosemary, sales in a small bunch. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/rosemary.jpg",
+    "stock": 99,
+    "unit": "bunch",
+    "note": "sales in a small bunch",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "rosemary"
+    ]
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "category": "Herbs & Greens",
+    "description": "Mint, sales in a small bunch. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/mint.jpg",
+    "stock": 99,
+    "unit": "bunch",
+    "note": "sales in a small bunch",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "mint"
+    ]
+  },
+  {
+    "id": "ginger",
+    "name": "Ginger",
+    "category": "Herbs & Greens",
+    "description": "Ginger, from Ksh 20, or Ksh 250 per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/ginger.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "from Ksh 20, or Ksh 250 per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "ginger"
+    ]
+  },
+  {
+    "id": "red_lettuce",
+    "name": "Red Lettuce",
+    "category": "Herbs & Greens",
+    "description": "Red Lettuce, sales per head. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/red_lettuce.jpg",
+    "stock": 99,
+    "unit": "head",
+    "note": "sales per head",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "red lettuce"
+    ]
+  },
+  {
+    "id": "green_lettuce",
+    "name": "Green Lettuce",
+    "category": "Herbs & Greens",
+    "description": "Green Lettuce, priced by head size. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/green_lettuce.jpg",
+    "stock": 99,
+    "unit": "head",
+    "note": "priced by head size",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "green lettuce",
+      "lettuce"
+    ]
+  },
+  {
+    "id": "red_cabbages",
+    "name": "Red Cabbages",
+    "category": "Vegetables",
+    "description": "Red Cabbages, sales per head. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/red_cabbages.jpg",
+    "stock": 99,
+    "unit": "head",
+    "note": "sales per head",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "red cabbage",
+      "red cabbages"
+    ]
+  },
+  {
+    "id": "cabbages",
+    "name": "Cabbages",
+    "category": "Vegetables",
+    "description": "Cabbages, sales from Ksh 30 to 100. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 30,
+    "discountPrice": null,
+    "image": "/images/cabbages.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales from Ksh 30 to 100",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "cabbage",
+      "cabbages"
+    ]
+  },
+  {
+    "id": "carrots",
+    "name": "Carrots",
+    "category": "Vegetables",
+    "description": "Carrots, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/carrots.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "carrots",
+      "carrot"
+    ]
+  },
+  {
+    "id": "sukuma_wiki",
+    "name": "Sukuma Wiki",
+    "category": "Herbs & Greens",
+    "description": "Sukuma Wiki, from as low as Ksh 20. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 20,
+    "discountPrice": null,
+    "image": "/images/sukuma_wiki.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "from as low as Ksh 20",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "sukuma wiki",
+      "sukuma",
+      "kales",
+      "collard greens"
+    ]
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "category": "Herbs & Greens",
+    "description": "Spinach, from as low as Ksh 20. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 20,
+    "discountPrice": null,
+    "image": "/images/spinach.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "from as low as Ksh 20",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "spinach"
+    ]
+  },
+  {
+    "id": "imported_oranges",
+    "name": "Imported Oranges",
+    "category": "Fruits",
+    "description": "Imported Oranges, sales per piece. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 50,
+    "discountPrice": null,
+    "image": "/images/imported_oranges.jpg",
+    "stock": 99,
+    "unit": "piece",
+    "note": "sales per piece",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "imported oranges",
+      "imported orange",
+      "oranges",
+      "orange"
+    ]
+  },
+  {
+    "id": "grapes",
+    "name": "Grapes",
+    "category": "Fruits",
+    "description": "Grapes, sold full packed. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 400,
+    "discountPrice": null,
+    "image": "/images/grapes.jpg",
+    "stock": 99,
+    "unit": "pack",
+    "note": "sold full packed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "grapes",
+      "grape"
+    ]
+  },
+  {
+    "id": "green_maize",
+    "name": "Green Maize",
+    "category": "Vegetables",
+    "description": "Green Maize, per piece, or per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 20,
+    "discountPrice": null,
+    "image": "/images/green_maize.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per piece, or per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "green maize",
+      "maize",
+      "corn"
+    ]
+  },
+  {
+    "id": "spring_onions",
+    "name": "Spring Onions",
+    "category": "Vegetables",
+    "description": "Spring Onions, sales per kg or in halfs. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/spring_onions.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg or in halfs",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "spring onions",
+      "spring onion",
+      "scallions",
+      "scallion"
+    ]
+  },
+  {
+    "id": "leeks",
+    "name": "Leeks",
+    "category": "Vegetables",
+    "description": "Leeks, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/leeks.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "leeks",
+      "leek"
+    ]
+  },
+  {
+    "id": "white_onions",
+    "name": "White Onions",
+    "category": "Vegetables",
+    "description": "White Onions, per kg, or per piece @ Ksh 30. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/white_onions.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 30",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "white onions",
+      "white onion"
+    ]
+  },
+  {
+    "id": "managu",
+    "name": "Managu",
+    "category": "Herbs & Greens",
+    "description": "Managu, sales per kg. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 100,
+    "discountPrice": null,
+    "image": "/images/managu.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales per kg",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "managu",
+      "african nightshade"
+    ]
+  },
+  {
+    "id": "green_pepper",
+    "name": "Green Pepper",
+    "category": "Vegetables",
+    "description": "Green Pepper, per kg, or per piece @ Ksh 15. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 130,
+    "discountPrice": null,
+    "image": "/images/green_pepper.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 15",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "green pepper",
+      "green peppers"
+    ]
+  },
+  {
+    "id": "red_pepper",
+    "name": "Red Pepper/Capsicum",
+    "category": "Vegetables",
+    "description": "Red Pepper/Capsicum, per kg, or per piece @ Ksh 70. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 300,
+    "discountPrice": null,
+    "image": "/images/red_pepper.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 70",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "red pepper",
+      "red capsicum"
+    ]
+  },
+  {
+    "id": "yellow_pepper",
+    "name": "Yellow Pepper/Capsicum",
+    "category": "Vegetables",
+    "description": "Yellow Pepper/Capsicum, per kg, or per piece @ Ksh 70. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 300,
+    "discountPrice": null,
+    "image": "/images/yellow_pepper.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 70",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "yellow pepper",
+      "yellow capsicum"
+    ]
+  },
+  {
+    "id": "passion_fruits",
+    "name": "Passion Fruits",
+    "category": "Fruits",
+    "description": "Passion Fruits, sales in kgs. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 200,
+    "discountPrice": null,
+    "image": "/images/passion_fruits.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales in kgs",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "passion fruits",
+      "passion fruit",
+      "passion"
+    ]
+  },
+  {
+    "id": "cucumbers",
+    "name": "Cucumbers",
+    "category": "Vegetables",
+    "description": "Cucumbers, per kg, or per piece @ Ksh 20. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 150,
+    "discountPrice": null,
+    "image": "/images/cucumbers.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "per kg, or per piece @ Ksh 20",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "cucumbers",
+      "cucumber"
+    ]
+  },
+  {
+    "id": "gojet",
+    "name": "Gojet",
+    "category": "Vegetables",
+    "description": "Gojet, sales in kgs, or per piece @ Ksh 20. Fresh from Fast Frosty Supplies and delivered next day.",
+    "price": 80,
+    "discountPrice": null,
+    "image": "/images/gojet.jpg",
+    "stock": 99,
+    "unit": "kg",
+    "note": "sales in kgs, or per piece @ Ksh 20",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "keywords": [
+      "gojet",
+      "courgette",
+      "zucchini"
+    ]
+  }
+]
