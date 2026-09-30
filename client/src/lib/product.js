@@ -34,10 +34,8 @@ export function stockStatus(item) {
 export function getBadges(item) {
   if (isBundle(item)) return [{ label: "Bundle", tone: "bundle" }];
 
+  // Note: no "Sale" badge - discounted/slashed pricing is not shown in this UI.
   const badges = [];
-  if (item.sale && item.discountPrice != null && item.discountPrice < item.price) {
-    badges.push({ label: "Sale", tone: "sale" });
-  }
   if (item.category === "Meat & Poultry") {
     if (item.storage) badges.push({ label: item.storage, tone: "storage" });
     if (item.availableToday) badges.push({ label: "Available Today", tone: "today" });

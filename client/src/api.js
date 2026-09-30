@@ -37,10 +37,8 @@ export function fmt(n) {
   return "Ksh " + Number(n).toLocaleString("en-US");
 }
 
-export function onSale(p) {
-  return p.sale === true && p.discountPrice != null && p.discountPrice < p.price;
-}
-
+// Sale/discount pricing is intentionally not shown anywhere in the UI -
+// the regular price is always the price charged and displayed.
 export function priceOf(p) {
-  return onSale(p) ? p.discountPrice : p.price;
+  return p.price;
 }

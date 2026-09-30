@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { api, fetchItem, imageUrl, fmt, onSale, priceOf } from "../api";
+import { api, fetchItem, imageUrl, fmt, priceOf } from "../api";
 import { useCart } from "../cart/CartContext";
 import { getBadges, stockStatus, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "../components/QtyControl";
@@ -67,7 +67,7 @@ export default function ProductPage() {
         <div>
           <img className="product-image" src={imageUrl(item.image)} alt={item.name} />
           {badges.length > 0 && (
-            <div className="badge-row" style={{ marginTop: 10 }}>
+            <div className="badge-row-static">
               {badges.map((b) => <span key={b.label} className={`badge badge-${b.tone}`}>{b.label}</span>)}
             </div>
           )}
@@ -78,7 +78,6 @@ export default function ProductPage() {
           <p className="product-desc">{item.description}</p>
           <div className={`stock-status stock-${stock.tone}`} style={{ marginBottom: 6 }}>{stock.label}</div>
           <div className="product-price">
-            {onSale(item) && <span className="price-old">{fmt(item.price)}</span>}
             {fmt(priceOf(item))} {unit && <span className="unit-note">/ {unit}</span>}
           </div>
 

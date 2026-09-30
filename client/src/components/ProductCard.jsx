@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { imageUrl, fmt, onSale, priceOf } from "../api";
+import { imageUrl, fmt, priceOf } from "../api";
 import { useCart } from "../cart/CartContext";
 import { getBadges, stockStatus, qtyStep, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "./QtyControl";
@@ -33,7 +33,6 @@ export default function ProductCard({ product, showBadges = true }) {
         <div className={`stock-status stock-${stock.tone}`}>{stock.label}</div>
         <div className="card-price-row">
           <div>
-            {onSale(product) && <span className="price-old">{fmt(product.price)}</span>}
             <span className="price">{fmt(priceOf(product))}</span>
             {unit && <span className="unit-label">/{unit}</span>}
           </div>

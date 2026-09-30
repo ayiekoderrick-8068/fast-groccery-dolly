@@ -15,11 +15,10 @@ function loadProducts() {
 function loadBundles() {
   return JSON.parse(fs.readFileSync(BUNDLES_PATH, "utf8"));
 }
-function onSaleOf(p) {
-  return p.sale === true && p.discountPrice != null && p.discountPrice < p.price;
-}
+// Discounted/sale pricing is not shown anywhere in the UI - the regular
+// price is always what's displayed, charged, and sorted on.
 function priceOf(p) {
-  return onSaleOf(p) ? p.discountPrice : p.price;
+  return p.price;
 }
 
 app.use(cors());
@@ -39,7 +38,7 @@ const SETTINGS = {
 app.get("/api/settings", (req, res) => res.json(SETTINGS));
 
 app.get("/api/products", (req, res) => {
-  const { category, search, featured, popular, onSale, sort } = req.query;
+  const { category, search, featured, popular, sort } = req.query;
   let list = loadProducts();
 
   if (category && category !== "All") {
@@ -47,7 +46,6 @@ app.get("/api/products", (req, res) => {
   }
   if (featured === "true") list = list.filter((p) => p.featured);
   if (popular === "true") list = list.filter((p) => p.popular);
-  if (onSale === "true") list = list.filter(onSaleOf);
   if (search) {
     const q = search.trim().toLowerCase();
     list = list.filter((p) => {
