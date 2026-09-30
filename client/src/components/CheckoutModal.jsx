@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fmt, priceOf } from "../api";
+import { fmt, priceOf, isPriceConfirmed } from "../api";
 import { useCart } from "../cart/CartContext";
 import { useSettings, whatsappLink } from "../SettingsContext";
 import { formatQty } from "../lib/product";
@@ -68,12 +68,16 @@ export default function CheckoutModal({ items, cart, totals, onClose }) {
     const L = ["Hello Fast Frosty Supplies 👋", "", "I would like to place an order.", "", "ORDER:", ""];
     items.forEach((it, i) => {
       const q = cart[it.id];
-      L.push(`${i + 1}. ${it.name} × ${formatQty(it, q)} — ${fmt(priceOf(it) * q)}`);
+      const line = isPriceConfirmed(it) ? fmt(priceOf(it) * q) : "Price to be confirmed";
+      L.push(`${i + 1}. ${it.name} × ${formatQty(it, q)} — ${line}`);
     });
     L.push("");
     L.push("Subtotal: " + fmt(totals.subtotal));
     L.push("Delivery: " + (totals.hasFee ? fmt(totals.fee) : "To be confirmed"));
     L.push("Total: " + fmt(totals.total));
+    if (totals.unpricedCount > 0) {
+      L.push("Items awaiting price confirmation: " + totals.unpricedCount);
+    }
     L.push("");
     L.push("CUSTOMER DETAILS:");
     L.push("Name: " + name.trim());

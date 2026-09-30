@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { fetchItem, imageUrl, fmt, priceOf } from "../api";
+import { fetchItem, imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
 import { useCart } from "../cart/CartContext";
 import { useSettings } from "../SettingsContext";
 import { isBundle } from "../lib/product";
@@ -27,10 +27,11 @@ export default function CartDrawer() {
   }, [isDrawerOpen]);
 
   const totals = useMemo(() => {
-    const subtotal = items.reduce((sum, it) => sum + priceOf(it) * (cart[it.id] || 0), 0);
+    const subtotal = items.reduce((sum, it) => sum + (isPriceConfirmed(it) ? priceOf(it) * (cart[it.id] || 0) : 0), 0);
+    const unpricedCount = items.filter((it) => !isPriceConfirmed(it)).length;
     const hasFee = deliveryFee != null;
     const fee = hasFee ? deliveryFee : 0;
-    return { subtotal, hasFee, fee, total: subtotal + fee };
+    return { subtotal, hasFee, fee, total: subtotal + fee, unpricedCount };
   }, [items, cart, deliveryFee]);
 
   const itemCount = items.reduce((n, it) => n + (cart[it.id] || 0), 0);
@@ -65,11 +66,13 @@ export default function CartDrawer() {
                   </Link>
                   <div className="drawer-row-info">
                     <Link to={linkTo} onClick={closeDrawer}><div className="drawer-name">{it.name}</div></Link>
-                    <div className="drawer-unit-price">{fmt(priceOf(it))}{it.unit ? ` / ${it.unit}` : ""}</div>
+                    <div className="drawer-unit-price">
+                      {isPriceConfirmed(it) ? `${fmt(priceOf(it))}${it.unit ? ` / ${it.unit}` : ""}` : "Price to be confirmed"}
+                    </div>
                     <QtyControl item={it} qty={q} onChange={(nq) => setQty(it.id, nq)} max={it.stock ?? Infinity} />
                   </div>
                   <div className="drawer-row-right">
-                    <div className="drawer-line-total">{fmt(priceOf(it) * q)}</div>
+                    <div className="drawer-line-total">{isPriceConfirmed(it) ? fmt(priceOf(it) * q) : "—"}</div>
                     <button className="drawer-remove" onClick={() => removeFromCart(it.id)}>Remove</button>
                   </div>
                 </div>
@@ -85,6 +88,9 @@ export default function CartDrawer() {
               <div className="line"><span>Subtotal</span><span>{fmt(totals.subtotal)}</span></div>
               <div className="line"><span>Delivery</span><span>{totals.hasFee ? fmt(totals.fee) : "To be confirmed"}</span></div>
               <div className="line total-line"><span>Total</span><span>{fmt(totals.total)}</span></div>
+              {totals.unpricedCount > 0 && (
+                <div className="line"><span>Awaiting price confirmation</span><span>{totals.unpricedCount}</span></div>
+              )}
             </div>
             <div className="drawer-actions">
               <button className="btn btn-ghost" onClick={closeDrawer}>Continue Shopping</button>

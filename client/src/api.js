@@ -22,10 +22,60 @@ export const api = {
   bundle: (id) => getJSON(`/api/bundles/${id}`),
 };
 
-// A cart line can be a real product or a bundle (id starts with "bundle-").
-// This fetches whichever one it actually is.
+// A weight-variant cart line (e.g. "Beef, 1/2 kg") is encoded as
+// "<productId>__w<index>", where index looks up product.weightVariants.
+// This keeps the shared cart/drawer/checkout code working unchanged - it
+// only ever deals with an "item" {id, name, price, unit, image, ...},
+// exactly like it already does for bundles (id starting with "bundle-").
+const WEIGHT_VARIANT_SEP = "__w";
+
+export function makeWeightVariantId(productId, variantIndex) {
+  return `${productId}${WEIGHT_VARIANT_SEP}${variantIndex}`;
+}
+
+function parseWeightVariantId(id) {
+  const i = id.lastIndexOf(WEIGHT_VARIANT_SEP);
+  if (i === -1) return null;
+  const productId = id.slice(0, i);
+  const index = Number(id.slice(i + WEIGHT_VARIANT_SEP.length));
+  if (Number.isNaN(index)) return null;
+  return { productId, index };
+}
+
+async function resolveWeightVariantItem(productId, index) {
+  const base = await api.product(productId);
+  const variant = base.weightVariants?.[index];
+  if (!variant) throw new Error(`Unknown weight variant ${index} for ${productId}`);
+  // The weight is baked into the name/unit so the shared cart/WhatsApp
+  // formatting (which only knows "name", "price", "unit") renders it
+  // correctly without any special-casing elsewhere: "Beef" @ unit ""
+  // with qty 2 reads as "Beef × 2 - Ksh 700" once the name carries the
+  // weight: "Beef — 1/2 kg".
+  return {
+    ...base,
+    id: makeWeightVariantId(productId, index),
+    name: `${base.name} — ${variant.label}`,
+    price: variant.price,
+    unit: "",
+    // The weight is fixed by the variant choice - what's being counted now
+    // is whole portions of it (qty 2 = two 1/2kg portions), not fractional
+    // kg, so this always steps by whole numbers regardless of the base
+    // product's own qtyType.
+    qtyType: "count",
+    weightVariants: undefined,
+    baseProductId: productId,
+    variantLabel: variant.label,
+  };
+}
+
+// A cart line can be a real product, a bundle (id starts with "bundle-"),
+// or a weight-variant of a product (id like "beef__w1"). This fetches
+// whichever one it actually is.
 export function fetchItem(id) {
-  return id.startsWith("bundle-") ? api.bundle(id) : api.product(id);
+  if (id.startsWith("bundle-")) return api.bundle(id);
+  const variant = parseWeightVariantId(id);
+  if (variant) return resolveWeightVariantItem(variant.productId, variant.index);
+  return api.product(id);
 }
 
 export function imageUrl(path) {
@@ -41,4 +91,11 @@ export function fmt(n) {
 // the regular price is always the price charged and displayed.
 export function priceOf(p) {
   return p.price;
+}
+
+// A handful of products (e.g. from a handwritten price list where a price
+// wasn't legible/confirmed) have `priceToConfirm: true` and `price: 0` as a
+// placeholder. Never render that 0 as a real amount - check this first.
+export function isPriceConfirmed(p) {
+  return !p.priceToConfirm;
 }

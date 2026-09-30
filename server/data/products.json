@@ -1078,7 +1078,7 @@
   },
   {
     "id": "beef_steak",
-    "name": "Beef Steak",
+    "name": "Choice Meat",
     "category": "Meat & Poultry",
     "description": "Beef Steak, cut for grilling or frying. Chilled and delivered fresh from Fast Frosty Supplies.",
     "price": 700,
@@ -1101,7 +1101,9 @@
       "beef",
       "nyama ya ng'ombe",
       "nyama"
-    ]
+    ],
+    "subCategory": "Processed & Packaged",
+    "filterTag": "Other"
   },
   {
     "id": "beef_cubes",
@@ -1128,11 +1130,13 @@
       "stew meat",
       "nyama ya ng'ombe",
       "nyama"
-    ]
+    ],
+    "subCategory": "Processed & Packaged",
+    "filterTag": "Other"
   },
   {
     "id": "minced_beef",
-    "name": "Minced Beef",
+    "name": "Minced Meat",
     "category": "Meat & Poultry",
     "description": "Minced Beef, freshly ground. Chilled and delivered fresh from Fast Frosty Supplies.",
     "price": 600,
@@ -1154,14 +1158,16 @@
       "ground beef",
       "mince",
       "nyama ya kusaga"
-    ]
+    ],
+    "subCategory": "Processed & Packaged",
+    "filterTag": "Other"
   },
   {
     "id": "goat_meat",
-    "name": "Goat Meat",
+    "name": "Goat Meat / Mbuzi",
     "category": "Meat & Poultry",
     "description": "Goat Meat, bone-in, cut to size. Fresh and delivered from Fast Frosty Supplies.",
-    "price": 800,
+    "price": 900,
     "discountPrice": null,
     "image": "/images/goat_meat.svg",
     "stock": 25,
@@ -1177,18 +1183,42 @@
     "localProduce": true,
     "keywords": [
       "goat meat",
+      "mbuzi",
       "goat",
       "chevon",
-      "nyama ya mbuzi",
-      "mbuzi"
-    ]
+      "nyama ya mbuzi"
+    ],
+    "subCategory": "Kichinjio Meat",
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 225
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 450
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 675
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 900
+      }
+    ],
+    "filterTag": "Kichinjio Meat"
   },
   {
     "id": "beef_liver",
-    "name": "Beef Liver",
+    "name": "Liver",
     "category": "Meat & Poultry",
     "description": "Beef Liver, cleaned and sliced. Chilled and delivered fresh from Fast Frosty Supplies.",
-    "price": 350,
+    "price": 1000,
     "discountPrice": null,
     "image": "/images/beef_liver.svg",
     "stock": 20,
@@ -1203,14 +1233,38 @@
     "sale": false,
     "localProduce": true,
     "keywords": [
-      "beef liver",
       "liver",
+      "beef liver",
       "maini"
-    ]
+    ],
+    "subCategory": "Kichinjio Meat",
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 250
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 500
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 750
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 1000
+      }
+    ],
+    "filterTag": "Kichinjio Meat"
   },
   {
     "id": "whole_chicken",
-    "name": "Whole Chicken",
+    "name": "Broiler Chicken",
     "category": "Meat & Poultry",
     "description": "Whole Chicken, cleaned and dressed. Fresh from Fast Frosty Supplies and delivered same day.",
     "price": 700,
@@ -1237,7 +1291,9 @@
     "altUnits": [
       "piece",
       "kg"
-    ]
+    ],
+    "subCategory": "Chicken & Poultry",
+    "filterTag": "Chicken & Poultry"
   },
   {
     "id": "chicken_breast",
@@ -1263,7 +1319,9 @@
       "chicken",
       "kuku",
       "breast"
-    ]
+    ],
+    "subCategory": "Chicken & Poultry",
+    "filterTag": "Chicken & Poultry"
   },
   {
     "id": "chicken_thighs",
@@ -1289,11 +1347,13 @@
       "chicken",
       "kuku",
       "thighs"
-    ]
+    ],
+    "subCategory": "Chicken & Poultry",
+    "filterTag": "Chicken & Poultry"
   },
   {
     "id": "sausages",
-    "name": "Sausages",
+    "name": "Beef Sausages",
     "category": "Meat & Poultry",
     "description": "Sausages, pork-free beef sausages, pack of 8. Chilled and delivered fresh from Fast Frosty Supplies.",
     "price": 450,
@@ -1314,6 +1374,545 @@
       "sausages",
       "soseji",
       "beef sausages"
-    ]
+    ],
+    "subCategory": "Processed & Packaged",
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "kichinjio_beef",
+    "name": "Beef",
+    "category": "Meat & Poultry",
+    "subCategory": "Kichinjio Meat",
+    "description": "Beef, cut to size at the kichinjio. Fresh and delivered from Fast Frosty Supplies.",
+    "price": 700,
+    "discountPrice": null,
+    "image": "/images/kichinjio_beef.svg",
+    "stock": 40,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Bone-in, mixed cuts",
+    "storage": "Fresh",
+    "availableToday": true,
+    "note": "sold by weight",
+    "featured": false,
+    "popular": true,
+    "sale": false,
+    "localProduce": true,
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 175
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 350
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 525
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 700
+      }
+    ],
+    "keywords": [
+      "beef",
+      "nyama ya ng'ombe",
+      "nyama"
+    ],
+    "filterTag": "Kichinjio Meat"
+  },
+  {
+    "id": "matumbo",
+    "name": "Matumbo",
+    "category": "Meat & Poultry",
+    "subCategory": "Kichinjio Meat",
+    "description": "Matumbo (tripe), cleaned and cut to size. Fresh from Fast Frosty Supplies.",
+    "price": 500,
+    "discountPrice": null,
+    "image": "/images/matumbo.svg",
+    "stock": 30,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Cleaned",
+    "storage": "Fresh",
+    "availableToday": true,
+    "note": "sold by weight",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 125
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 250
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 375
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 500
+      }
+    ],
+    "keywords": [
+      "matumbo",
+      "tripe",
+      "offal"
+    ],
+    "filterTag": "Kichinjio Meat"
+  },
+  {
+    "id": "steak_fillet",
+    "name": "Steak Fillet",
+    "category": "Meat & Poultry",
+    "subCategory": "Kichinjio Meat",
+    "description": "Steak Fillet, premium cut, cut to size at the kichinjio. Fresh from Fast Frosty Supplies.",
+    "price": 1000,
+    "discountPrice": null,
+    "image": "/images/steak_fillet.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Fillet",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "sold by weight",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 250
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 500
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 750
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 1000
+      }
+    ],
+    "keywords": [
+      "steak fillet",
+      "fillet",
+      "beef fillet"
+    ],
+    "filterTag": "Kichinjio Meat"
+  },
+  {
+    "id": "smokies",
+    "name": "Smokies",
+    "category": "Meat & Poultry",
+    "subCategory": "Processed & Packaged",
+    "description": "Smokies. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/smokies.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "smokies"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "collar_bacon",
+    "name": "Collar Bacon",
+    "category": "Meat & Poultry",
+    "subCategory": "Pork",
+    "description": "Collar Bacon. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/collar_bacon.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "collar bacon",
+      "bacon"
+    ],
+    "filterTag": "Pork"
+  },
+  {
+    "id": "pork_sausages",
+    "name": "Pork Sausages",
+    "category": "Meat & Poultry",
+    "subCategory": "Pork",
+    "description": "Pork Sausages. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/pork_sausages.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "pork sausages"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "bazenga_smokies",
+    "name": "Bazenga Smokies",
+    "category": "Meat & Poultry",
+    "subCategory": "Processed & Packaged",
+    "description": "Bazenga Smokies. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/bazenga_smokies.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "bazenga smokies",
+      "bazenga"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "pork_chops",
+    "name": "Pork Chops",
+    "category": "Meat & Poultry",
+    "subCategory": "Pork",
+    "description": "Pork Chops. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/pork_chops.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "pork chops",
+      "pork"
+    ],
+    "filterTag": "Pork"
+  },
+  {
+    "id": "fish_fillet",
+    "name": "Fish Fillet",
+    "category": "Meat & Poultry",
+    "subCategory": "Processed & Packaged",
+    "description": "Fish Fillet. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/fish_fillet.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "fish fillet",
+      "fish",
+      "samaki"
+    ],
+    "filterTag": "Other"
+  },
+  {
+    "id": "lamb_chops",
+    "name": "Lamb Chops",
+    "category": "Meat & Poultry",
+    "subCategory": "Processed & Packaged",
+    "description": "Lamb Chops. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/lamb_chops.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "lamb chops",
+      "lamb"
+    ],
+    "filterTag": "Other"
+  },
+  {
+    "id": "chicken_wings",
+    "name": "Chicken Wings",
+    "category": "Meat & Poultry",
+    "subCategory": "Chicken & Poultry",
+    "description": "Chicken Wings. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/chicken_wings.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "chicken wings",
+      "wings",
+      "kuku"
+    ],
+    "filterTag": "Chicken & Poultry"
+  },
+  {
+    "id": "drumsticks",
+    "name": "Drumsticks",
+    "category": "Meat & Poultry",
+    "subCategory": "Chicken & Poultry",
+    "description": "Drumsticks. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/drumsticks.svg",
+    "stock": 20,
+    "unit": "kg",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "drumsticks",
+      "chicken drumsticks",
+      "kuku"
+    ],
+    "filterTag": "Chicken & Poultry"
+  },
+  {
+    "id": "beef_vienna",
+    "name": "Beef Vienna",
+    "category": "Meat & Poultry",
+    "subCategory": "Processed & Packaged",
+    "description": "Beef Vienna. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/beef_vienna.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "beef vienna",
+      "vienna"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "chicken_vienna",
+    "name": "Chicken Vienna",
+    "category": "Meat & Poultry",
+    "subCategory": "Chicken & Poultry",
+    "description": "Chicken Vienna. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/chicken_vienna.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "chicken vienna",
+      "vienna"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "category": "Meat & Poultry",
+    "subCategory": "Pork",
+    "description": "Bacon. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/bacon.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "bacon"
+    ],
+    "filterTag": "Pork"
+  },
+  {
+    "id": "kuku_kienyeji",
+    "name": "Kuku Kienyeji",
+    "category": "Meat & Poultry",
+    "subCategory": "Chicken & Poultry",
+    "description": "Kuku Kienyeji. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/kuku_kienyeji.svg",
+    "stock": 20,
+    "unit": "piece",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "kuku kienyeji",
+      "kienyeji",
+      "free range chicken"
+    ],
+    "filterTag": "Chicken & Poultry"
+  },
+  {
+    "id": "chicken_sausages",
+    "name": "Chicken Sausages",
+    "category": "Meat & Poultry",
+    "subCategory": "Chicken & Poultry",
+    "description": "Chicken Sausages. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/chicken_sausages.svg",
+    "stock": 20,
+    "unit": "pack",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "chicken sausages"
+    ],
+    "filterTag": "Sausages & Smokies"
+  },
+  {
+    "id": "eggs",
+    "name": "Eggs",
+    "category": "Meat & Poultry",
+    "subCategory": "Eggs",
+    "description": "Eggs. Price to be confirmed with Fast Frosty Supplies.",
+    "price": 0,
+    "priceToConfirm": true,
+    "discountPrice": null,
+    "image": "/images/eggs.svg",
+    "stock": 20,
+    "unit": "tray",
+    "qtyType": "count",
+    "storage": "Chilled",
+    "availableToday": true,
+    "note": "price to be confirmed",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": false,
+    "keywords": [
+      "eggs",
+      "mayai"
+    ],
+    "filterTag": "Other"
   }
 ]

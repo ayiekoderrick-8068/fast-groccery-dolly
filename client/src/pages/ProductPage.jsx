@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { api, fetchItem, imageUrl, fmt, priceOf } from "../api";
+import { api, fetchItem, imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
 import { useCart } from "../cart/CartContext";
 import { getBadges, stockStatus, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "../components/QtyControl";
@@ -78,7 +78,11 @@ export default function ProductPage() {
           <p className="product-desc">{item.description}</p>
           <div className={`stock-status stock-${stock.tone}`} style={{ marginBottom: 6 }}>{stock.label}</div>
           <div className="product-price">
-            {fmt(priceOf(item))} {unit && <span className="unit-note">/ {unit}</span>}
+            {isPriceConfirmed(item) ? (
+              <>{fmt(priceOf(item))} {unit && <span className="unit-note">/ {unit}</span>}</>
+            ) : (
+              <span className="price-tbc">Price to be confirmed</span>
+            )}
           </div>
 
           {!inStock ? (
