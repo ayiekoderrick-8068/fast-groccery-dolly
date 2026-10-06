@@ -10,6 +10,7 @@ import UploadList from "../components/bulk/UploadList";
 import BulkSummaryPanel from "../components/bulk/BulkSummaryPanel";
 import BulkMobileBar from "../components/bulk/BulkMobileBar";
 import BulkCustomerForm from "../components/bulk/BulkCustomerForm";
+import BulkDocuments from "../components/bulk/BulkDocuments";
 
 const TABS = [
   { key: "build", label: "Build Order" },
@@ -24,7 +25,7 @@ const DEFAULT_CUSTOMER = {
 };
 
 export default function BulkOrders() {
-  const { wholesaleWhatsappNumber } = useSettings();
+  const { wholesaleWhatsappNumber, whatsappNumber } = useSettings();
   const { items, totals, addItem, addManyItems, updateItem, removeItem, clearOrder, findDuplicate, mergeInto } = useBulkOrder();
 
   const [products, setProducts] = useState([]);
@@ -190,6 +191,7 @@ export default function BulkOrders() {
 
             <div ref={detailsRef}>
               <BulkCustomerForm value={customer} onChange={setCustomer} errors={errors} />
+              <BulkDocuments items={items} totals={totals} customer={customer} whatsappNumber={wholesaleWhatsappNumber || whatsappNumber} />
               <button className="btn btn-whatsapp btn-block" onClick={handleSend}>
                 <WhatsAppIcon /> Send Bulk Order on WhatsApp
               </button>
