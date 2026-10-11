@@ -1218,7 +1218,7 @@
     "name": "Liver",
     "category": "Meat & Poultry",
     "description": "Beef Liver, cleaned and sliced. Chilled and delivered fresh from Fast Frosty Supplies.",
-    "price": 1000,
+    "price": 900,
     "discountPrice": null,
     "image": "/images/meat/liver.jpg",
     "stock": 20,
@@ -1242,23 +1242,73 @@
       {
         "label": "1/4 kg",
         "kg": 0.25,
-        "price": 250
+        "price": 225
       },
       {
         "label": "1/2 kg",
         "kg": 0.5,
-        "price": 500
+        "price": 450
       },
       {
         "label": "3/4 kg",
         "kg": 0.75,
-        "price": 750
+        "price": 675
       },
       {
         "label": "1 kg",
         "kg": 1,
-        "price": 1000
+        "price": 900
       }
+    ],
+    "filterTag": "Kichinjio Meat"
+  },
+  {
+    "id": "bones",
+    "name": "Bones",
+    "category": "Meat & Poultry",
+    "subCategory": "Kichinjio Meat",
+    "description": "Beef bones, cut to size at the kichinjio. Ideal for soups and stocks. Fresh from Fast Frosty Supplies.",
+    "price": 700,
+    "discountPrice": null,
+    "image": "/images/meat/beef-shin.jpg",
+    "stock": 30,
+    "unit": "kg",
+    "qtyType": "weight",
+    "cut": "Bone-in",
+    "storage": "Fresh",
+    "availableToday": true,
+    "note": "sold by weight",
+    "featured": false,
+    "popular": false,
+    "sale": false,
+    "localProduce": true,
+    "weightVariants": [
+      {
+        "label": "1/4 kg",
+        "kg": 0.25,
+        "price": 175
+      },
+      {
+        "label": "1/2 kg",
+        "kg": 0.5,
+        "price": 350
+      },
+      {
+        "label": "3/4 kg",
+        "kg": 0.75,
+        "price": 525
+      },
+      {
+        "label": "1 kg",
+        "kg": 1,
+        "price": 700
+      }
+    ],
+    "keywords": [
+      "bones",
+      "mifupa",
+      "beef bones",
+      "soup bones"
     ],
     "filterTag": "Kichinjio Meat"
   },

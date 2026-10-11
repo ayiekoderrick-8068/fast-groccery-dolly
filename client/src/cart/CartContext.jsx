@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
 const STORAGE_CART = "ffs_cart_v1";
+const STORAGE_CAPTAIN = "ffs_captain_v1";
 
 function loadCart() {
   try {
@@ -28,6 +29,22 @@ export function CartProvider({ children }) {
     }
   }, [cart]);
 
+  // Optional flat-fee "Captain Order" - a per-order flag, not a cart line.
+  const [captainOrder, setCaptainOrder] = useState(() => {
+    try {
+      return localStorage.getItem(STORAGE_CAPTAIN) === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_CAPTAIN, captainOrder ? "1" : "0");
+    } catch {
+      /* storage unavailable */
+    }
+  }, [captainOrder]);
+
   const addToCart = (id, amount = 1, stock = Infinity) => {
     setCart((c) => {
       const next = round((c[id] || 0) + amount);
@@ -39,7 +56,10 @@ export function CartProvider({ children }) {
     setCart((c) => (qty <= 0 ? removeKey(c, id) : { ...c, [id]: round(qty) }));
   };
   const removeFromCart = (id) => setCart((c) => removeKey(c, id));
-  const clearCart = () => setCart({});
+  const clearCart = () => {
+    setCart({});
+    setCaptainOrder(false);
+  };
 
   const count = useMemo(
     () => Object.values(cart).reduce((a, b) => a + (b > 0 && b < 1 ? 1 : Math.ceil(b)), 0),
@@ -47,7 +67,7 @@ export function CartProvider({ children }) {
   );
 
   const value = {
-    cart, addToCart, setQty, removeFromCart, clearCart, count,
+    cart, addToCart, setQty, removeFromCart, clearCart, count, captainOrder, setCaptainOrder,
     isDrawerOpen, openDrawer: () => setDrawerOpen(true), closeDrawer: () => setDrawerOpen(false),
   };
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

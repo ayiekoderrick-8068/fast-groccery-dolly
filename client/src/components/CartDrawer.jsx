@@ -9,8 +9,8 @@ import QtyControl from "./QtyControl";
 import CheckoutModal from "./CheckoutModal";
 
 export default function CartDrawer() {
-  const { cart, setQty, removeFromCart, isDrawerOpen, closeDrawer } = useCart();
-  const { deliveryFee } = useSettings();
+  const { cart, setQty, removeFromCart, isDrawerOpen, closeDrawer, captainOrder, setCaptainOrder } = useCart();
+  const { deliveryFee, captainOrderFee } = useSettings();
   const [items, setItems] = useState([]);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -32,8 +32,11 @@ export default function CartDrawer() {
     const unpricedCount = items.filter((it) => !isPriceConfirmed(it)).length;
     const hasFee = deliveryFee != null;
     const fee = hasFee ? deliveryFee : 0;
-    return { subtotal, hasFee, fee, total: subtotal + fee, unpricedCount };
-  }, [items, cart, deliveryFee]);
+    // Captain Orders only apply to kichinjio (butchery-counter) meat.
+    const captainAvailable = items.some((it) => it.subCategory === "Kichinjio Meat");
+    const captainFee = captainAvailable && captainOrder ? captainOrderFee : 0;
+    return { subtotal, hasFee, fee, captainAvailable, captainFee, total: subtotal + fee + captainFee, unpricedCount };
+  }, [items, cart, deliveryFee, captainOrder, captainOrderFee]);
 
   const itemCount = items.reduce((n, it) => n + (cart[it.id] || 0), 0);
 
@@ -95,6 +98,15 @@ export default function CartDrawer() {
             <div className="totals">
               <div className="line"><span><BoxIcon /> Items</span><span>{itemCount}</span></div>
               <div className="line"><span><ReceiptIcon /> Subtotal</span><span>{fmt(totals.subtotal)}</span></div>
+              {totals.captainAvailable && (
+                <label className="captain-toggle">
+                  <input type="checkbox" checked={captainOrder} onChange={(e) => setCaptainOrder(e.target.checked)} />
+                  <span>Captain Order <em>(+{fmt(captainOrderFee)} per order)</em></span>
+                </label>
+              )}
+              {totals.captainFee > 0 && (
+                <div className="line"><span>Captain Order fee</span><span>{fmt(totals.captainFee)}</span></div>
+              )}
               <div className="line"><span><TruckIcon /> Delivery</span><span>{totals.hasFee ? fmt(totals.fee) : "To be confirmed"}</span></div>
               {totals.unpricedCount > 0 && (
                 <div className="line"><span>Awaiting price confirmation</span><span>{totals.unpricedCount}</span></div>

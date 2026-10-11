@@ -37,7 +37,7 @@ export default function KichinjioMeatCard({ product }) {
           {selected ? fmt(selected.price) : <>From {fmt(fromPrice)}</>}
         </div>
 
-        <div className="kichinjio-weights">
+        <div className="kichinjio-weights" role="group" aria-label={`Choose weight for ${product.name}`}>
           <span className="kichinjio-weights-label">Choose weight:</span>
           <div className="kichinjio-chip-row">
             {variants.map((v, i) => (
@@ -45,17 +45,19 @@ export default function KichinjioMeatCard({ product }) {
                 key={v.label}
                 type="button"
                 className={`kichinjio-chip ${selectedIndex === i ? "active" : ""}`}
+                aria-pressed={selectedIndex === i}
                 onClick={() => setSelectedIndex(i)}
               >
-                {v.label}
+                <span>{v.label}</span>
+                <small>{fmt(v.price)}</small>
               </button>
             ))}
           </div>
         </div>
 
         {selected && (
-          <div className="kichinjio-selected">
-            Selected: <strong>{selected.label}</strong> · Price: <strong>{fmt(selected.price)}</strong>
+          <div className="kichinjio-selected" aria-live="polite">
+            {selected.label} × {qty} · Total: <strong>{fmt(selected.price * qty)}</strong>
           </div>
         )}
 
@@ -68,9 +70,9 @@ export default function KichinjioMeatCard({ product }) {
         ) : (
           <div className="kichinjio-qty-add">
             <div className="stepper">
-              <button onClick={() => setLocalQty((q) => Math.max(1, q - 1))} disabled={!selected}>−</button>
+              <button aria-label="Decrease quantity" onClick={() => setLocalQty((q) => Math.max(1, q - 1))} disabled={!selected}>−</button>
               <span>{qty}</span>
-              <button onClick={() => setLocalQty((q) => q + 1)} disabled={!selected}>+</button>
+              <button aria-label="Increase quantity" onClick={() => setLocalQty((q) => q + 1)} disabled={!selected}>+</button>
             </div>
             <button className="btn btn-outline" disabled={!selected} onClick={handleAdd}>
               <CartIcon /> Add to Cart

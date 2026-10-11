@@ -31,6 +31,7 @@ const SETTINGS = {
   whatsappNumber: process.env.WHATSAPP_NUMBER || "254793810424",
   wholesaleWhatsappNumber: process.env.WHOLESALE_WHATSAPP_NUMBER || process.env.WHATSAPP_NUMBER || "254793810424",
   deliveryFee: process.env.DELIVERY_FEE ? Number(process.env.DELIVERY_FEE) : null, // null = "to be confirmed" based on location
+  captainOrderFee: process.env.CAPTAIN_ORDER_FEE ? Number(process.env.CAPTAIN_ORDER_FEE) : 100, // flat KES charge per Captain Order
   openHour: 8,
   closeHour: 20,
 };

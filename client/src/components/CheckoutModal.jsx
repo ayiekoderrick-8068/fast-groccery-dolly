@@ -73,6 +73,7 @@ export default function CheckoutModal({ items, cart, totals, onClose }) {
     });
     L.push("");
     L.push("Subtotal: " + fmt(totals.subtotal));
+    if (totals.captainFee > 0) L.push("Captain Order fee: " + fmt(totals.captainFee));
     L.push("Delivery: " + (totals.hasFee ? fmt(totals.fee) : "To be confirmed"));
     L.push("Total: " + fmt(totals.total));
     if (totals.unpricedCount > 0) {

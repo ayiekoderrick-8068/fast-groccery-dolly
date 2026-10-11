@@ -10,6 +10,7 @@ const DEFAULTS = {
   whatsappNumber: "",
   wholesaleWhatsappNumber: "",
   deliveryFee: null,
+  captainOrderFee: 100,
 };
 
 export function SettingsProvider({ children }) {

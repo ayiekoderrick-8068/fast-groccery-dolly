@@ -7,6 +7,7 @@ import { HERO_SLIDES } from "../lib/heroSlides";
 import ProductCard from "../components/ProductCard";
 import WholesaleSection from "../components/WholesaleSection";
 import HeroSlider from "../components/HeroSlider";
+import MeatPriceList from "../components/MeatPriceList";
 import { WhatsAppIcon } from "../components/CartDrawer";
 
 const OFFERS = [
@@ -56,6 +57,8 @@ export default function Landing() {
           ))}
         </div>
       </section>
+
+      <MeatPriceList />
 
       {/* HOW IT WORKS */}
       <section className="container section-block how-it-works">
