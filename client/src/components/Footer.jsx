@@ -50,6 +50,7 @@ export default function Footer() {
           <span>{EMAIL}</span>
           <button onClick={() => setOpenPage("privacy")}>Privacy Policy</button>
           <button onClick={() => setOpenPage("terms")}>Terms</button>
+          <button onClick={() => setOpenPage("photoCredits")}>Photo Credits</button>
         </div>
       </div>
       <div className="footer-bottom">© {YEAR} Fast Frosty Supplies, Eldoret.</div>

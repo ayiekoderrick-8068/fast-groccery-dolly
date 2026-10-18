@@ -1169,7 +1169,7 @@
     "description": "Goat Meat, bone-in, cut to size. Fresh and delivered from Fast Frosty Supplies.",
     "price": 900,
     "discountPrice": null,
-    "image": "/images/goat_meat.svg",
+    "image": "/images/meat/goat-meat.jpg",
     "stock": 25,
     "unit": "kg",
     "qtyType": "weight",

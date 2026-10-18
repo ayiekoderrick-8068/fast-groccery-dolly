@@ -39,6 +39,19 @@ export const PAGES = {
       "4. Send the pre-filled message on WhatsApp - we'll confirm availability, delivery cost, " +
       "payment details and delivery time with you there.",
   },
+  photoCredits: {
+    title: "Photo Credits",
+    body:
+      "Some product photos are used under Creative Commons licences from Wikimedia Commons (commons.wikimedia.org). " +
+      "Photos have been cropped and resized.\n\n" +
+      "Liver - \"Raw veal liver, 2010\" by Javier Lastras, CC BY 2.0.\n" +
+      "Chicken Thighs - \"Cleaning chicken thighs\" by gran, CC BY 3.0.\n" +
+      "Lamb Chops - \"Raw lamb cutlets with shredded ginger and rosemary\" by Salimfadhley, CC BY-SA 3.0.\n" +
+      "Beef Vienna - \"Wiener Wuerstchen (fcm)\" by Frank C. Müller, CC BY-SA 3.0.\n" +
+      "Fish Fillet - \"Raw frozen barramundi fillet\" by Kizzymadizzy, CC BY-SA 4.0.\n" +
+      "Goat Meat - \"Goat meat\" by Kalungi Nathan, CC BY-SA 4.0.\n\n" +
+      "Licences: creativecommons.org/licenses/by/2.0, /by/3.0, /by-sa/3.0, /by-sa/4.0",
+  },
   delivery: {
     title: "Delivery Information",
     body: "We currently deliver across Eldoret town and surrounding estates. Tell us your location when you order and we'll confirm delivery and cost on WhatsApp.",
