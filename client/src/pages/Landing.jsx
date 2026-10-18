@@ -7,16 +7,15 @@ import { HERO_SLIDES } from "../lib/heroSlides";
 import ProductCard from "../components/ProductCard";
 import WholesaleSection from "../components/WholesaleSection";
 import HeroSlider from "../components/HeroSlider";
-import MeatPriceList from "../components/MeatPriceList";
 import HowItWorks from "../components/HowItWorks";
 import Carousel from "../components/Carousel";
 import { WhatsAppIcon } from "../components/CartDrawer";
 
 const OFFERS = [
-  { title: "Fresh Produce", text: "Fresh fruits, vegetables, herbs and everyday kitchen essentials.", image: "/images/tomatoes.jpg", link: "/shop", cta: "Shop produce" },
-  { title: "Meat & Poultry", text: "Fresh and chilled meat and poultry for homes and businesses.", image: "/images/meat/choice-meat.jpg", link: "/shop?category=Meat%20%26%20Poultry", cta: "Shop meat" },
-  { title: "Bulk Supplies", text: "Flexible quantities for restaurants, hotels, shops and other businesses.", image: "/images/sukuma_wiki.jpg", link: "/bulk-orders", cta: "Build a bulk order" },
-  { title: "Fresh Food Bundles", text: "Convenient food baskets and bundles for households and regular customers.", image: "/images/strawberries.jpg", link: "/shop#bundles", cta: "See bundles" },
+  { title: "Fresh Vegetables", text: "Sukuma wiki, tomatoes, onions, cabbage and other everyday greens.", image: "/images/slide-vegetables.jpg", link: "/shop/vegetables", cta: "Shop vegetables" },
+  { title: "Fresh Fruits", text: "Seasonal fruits for your home, office or business.", image: "/images/mangoes.jpg", link: "/shop/fruits", cta: "Shop fruits" },
+  { title: "Quality Meat", text: "Beef, chicken, goat meat and more, with clear prices and quantities.", image: "/images/slide-meat.jpg", link: "/shop/meat-poultry", cta: "Shop meat" },
+  { title: "Bulk Orders", text: "Flexible food supplies for hotels, restaurants, shops and events.", image: "/images/irish_potatoes.jpg", link: "/bulk-orders", cta: "Build a bulk order" },
 ];
 
 const BENEFITS = [
@@ -43,9 +42,10 @@ export default function Landing() {
     <div>
       <HeroSlider slides={HERO_SLIDES} />
 
-      {/* WHAT WE OFFER */}
-      <section className="container section-block">
-        <h2 className="section-heading">What We Supply</h2>
+      {/* SHOP BY CATEGORY */}
+      <section className="container section-block home-categories">
+        <h2 className="section-heading">Shop Fresh Groceries</h2>
+        <p className="home-category-intro">Fresh produce, quality meat, and everyday essentials for your home or business.</p>
         <div className="offer-grid">
           {OFFERS.map((o) => (
             <div className="offer-card" key={o.title}>
@@ -53,14 +53,13 @@ export default function Landing() {
               <div className="offer-body">
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
-                <Link to={o.link} className="btn btn-sm btn-ghost">{o.cta} →</Link>
+                <Link to={o.link} className="btn btn-sm home-category-btn">{o.cta} →</Link>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <MeatPriceList />
 
       {/* HOW IT WORKS */}
       <HowItWorks />
