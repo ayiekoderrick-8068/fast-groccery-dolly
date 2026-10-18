@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { imageUrl, fmt, makeWeightVariantId } from "../api";
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartStore";
 import { CartIcon } from "./icons";
 
 // The 5 kichinjio (butchery-counter) products are sold by a fixed set of

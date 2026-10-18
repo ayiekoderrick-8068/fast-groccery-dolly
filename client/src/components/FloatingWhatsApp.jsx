@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { WhatsAppIcon } from "./CartDrawer";
 
 // Always-visible "ask us a question" button. Deliberately separate from the

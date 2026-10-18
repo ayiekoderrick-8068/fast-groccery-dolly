@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchItem, imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
-import { useCart } from "../cart/CartContext";
-import { useSettings } from "../SettingsContext";
+import { useCart } from "../cart/cartStore";
+import { useSettings } from "../settingsStore";
 import { isBundle, stockStatus } from "../lib/product";
 import { CartIcon, TrashIcon, ArrowLeftIcon, InfoIcon, BoxIcon, ReceiptIcon, TruckIcon } from "./icons";
 import QtyControl from "./QtyControl";
 import CheckoutModal from "./CheckoutModal";
+import ModalLayer from "./ModalLayer";
 
 export default function CartDrawer() {
   const { cart, setQty, removeFromCart, isDrawerOpen, closeDrawer, captainOrder, setCaptainOrder } = useCart();
@@ -43,9 +44,9 @@ export default function CartDrawer() {
   if (!isDrawerOpen) return null;
 
   return (
-    <>
+    <ModalLayer onClose={closeDrawer}>
       <div className="drawer-overlay" onClick={closeDrawer} />
-      <aside className="cart-drawer" role="dialog" aria-label="Shopping cart">
+      <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" tabIndex={-1}>
         <div className="drawer-header">
           <div className="drawer-header-icon"><CartIcon size={22} /></div>
           <div className="drawer-header-text">
@@ -83,7 +84,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="drawer-row-right">
                     <div className="drawer-line-total">{isPriceConfirmed(it) ? fmt(priceOf(it) * q) : "—"}</div>
-                    <button className="drawer-remove" onClick={() => removeFromCart(it.id)}>
+                    <button className="drawer-remove" onClick={() => removeFromCart(it.id)} aria-label={`Remove ${it.name} from cart`}>
                       <TrashIcon size={13} /> Remove
                     </button>
                   </div>
@@ -114,7 +115,7 @@ export default function CartDrawer() {
               <div className="line total-line"><span>Total</span><span>{fmt(totals.total)}</span></div>
             </div>
             <div className="drawer-actions">
-              <button className="btn btn-outline" onClick={closeDrawer}>
+              <button className="btn btn-ghost" onClick={closeDrawer}>
                 <ArrowLeftIcon /> Continue Shopping
               </button>
               <button className="btn btn-solid" onClick={() => setCheckoutOpen(true)}>
@@ -134,7 +135,7 @@ export default function CartDrawer() {
           onClose={() => setCheckoutOpen(false)}
         />
       )}
-    </>
+    </ModalLayer>
   );
 }
 

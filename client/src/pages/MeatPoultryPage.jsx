@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, imageUrl } from "../api";
+import { imageUrl } from "../api";
+import { useProductList } from "../lib/useProductList";
 import { SORT_OPTIONS } from "../lib/sortOptions";
 import ProductCard from "../components/ProductCard";
 import KichinjioMeatCard from "../components/KichinjioMeatCard";
@@ -15,21 +16,12 @@ const SECTIONS = ["Kichinjio Meat", "Processed & Packaged", "Chicken & Poultry",
 const FILTERS = ["All", "Kichinjio Meat", "Chicken & Poultry", "Sausages & Smokies", "Pork", "Other"];
 
 export default function MeatPoultryPage() {
-  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [sort, setSort] = useState("popular");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setLoading(true);
-    const params = { category: "Meat & Poultry", sort };
-    if (search.trim()) params.search = search.trim();
-    api.products(params).then((list) => {
-      setProducts(list);
-      setLoading(false);
-    }).catch(() => setLoading(false));
-  }, [search, sort]);
+  const params = { category: "Meat & Poultry", sort };
+  if (search.trim()) params.search = search.trim();
+  const { list: products, loading } = useProductList(params);
 
   const filtered = useMemo(() => {
     if (filter === "All") return products;

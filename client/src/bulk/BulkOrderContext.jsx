@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { BulkOrderContext } from "./bulkOrderStore";
 import { resolveItem } from "./bulkWhatsapp";
 import { computeBulkTotals } from "./bulkPricing";
 
 // The bulk-order builder is deliberately its own state, separate from the
 // normal shop cart (CartContext) - adding 200 sacks of potatoes for a
 // hotel shouldn't touch someone's weekend grocery cart, and vice versa.
-const BulkOrderContext = createContext(null);
 const STORAGE_KEY = "ffs_bulk_order_v1";
 
 function loadItems() {
@@ -86,10 +86,4 @@ export function BulkOrderProvider({ children }) {
 
 function round(n) {
   return Math.round(n * 100) / 100;
-}
-
-export function useBulkOrder() {
-  const ctx = useContext(BulkOrderContext);
-  if (!ctx) throw new Error("useBulkOrder must be used within BulkOrderProvider");
-  return ctx;
 }

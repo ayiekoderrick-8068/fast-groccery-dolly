@@ -1,36 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, imageUrl } from "../api";
+import { imageUrl } from "../api";
+import { useProductList } from "../lib/useProductList";
 import { CATEGORY_LIST, categoryBySlug } from "../lib/categories";
 import { SORT_OPTIONS } from "../lib/sortOptions";
 import ProductCard from "../components/ProductCard";
 
 export default function CategoryPage() {
   const { slug } = useParams();
+  // Keyed by slug so the in-page filters reset when navigating from one
+  // category page to another (the route component instance is reused).
+  return <CategoryView key={slug} slug={slug} />;
+}
+
+function CategoryView({ slug }) {
   const category = categoryBySlug(slug);
 
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("popular");
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  // Reset the in-page filters when navigating from one category page to
-  // another (the component instance is reused across /shop/:slug routes).
-  useEffect(() => {
-    setSearch("");
-    setSort("popular");
-  }, [slug]);
-
-  useEffect(() => {
-    if (!category) return;
-    setLoading(true);
-    const params = { category: category.name, sort };
-    if (search.trim()) params.search = search.trim();
-    api.products(params).then((list) => {
-      setProducts(list);
-      setLoading(false);
-    }).catch(() => setLoading(false));
-  }, [category, search, sort]);
+  const params = { category: category?.name, sort };
+  if (search.trim()) params.search = search.trim();
+  const { list: products, loading } = useProductList(params);
 
   if (!category) {
     return (

@@ -1,7 +1,8 @@
 import { useState } from "react";
+import ModalLayer from "./ModalLayer";
 import { fmt, priceOf, isPriceConfirmed } from "../api";
-import { useCart } from "../cart/CartContext";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useCart } from "../cart/cartStore";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { formatQty } from "../lib/product";
 import { WhatsAppIcon } from "./CartDrawer";
 
@@ -111,9 +112,10 @@ export default function CheckoutModal({ items, cart, totals, onClose }) {
   }
 
   return (
+    <ModalLayer onClose={onClose}>
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Order details">
-        <button className="drawer-close" onClick={onClose} aria-label="Close">×</button>
+      <div className="modal-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Order details" tabIndex={-1}>
+        <button className="drawer-close modal-close" onClick={onClose} aria-label="Close">×</button>
 
         {placed ? (
           <div style={{ padding: "10px 4px" }}>
@@ -133,34 +135,56 @@ export default function CheckoutModal({ items, cart, totals, onClose }) {
               You'll review and confirm your order with Fast Frosty Supplies on WhatsApp before payment.
             </p>
 
+            <div className="checkout-summary">
+              <div className="checkout-summary-head">
+                <span>Your order ({items.length} {items.length === 1 ? "item" : "items"})</span>
+                <strong>{fmt(totals.total)}</strong>
+              </div>
+              <ul>
+                {items.map((it) => (
+                  <li key={it.id}>
+                    <span>{it.name} × {formatQty(it, cart[it.id])}</span>
+                    <span>{isPriceConfirmed(it) ? fmt(priceOf(it) * cart[it.id]) : "TBC"}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="checkout-summary-foot">
+                {totals.hasFee ? "Includes delivery." : "Delivery fee to be confirmed on WhatsApp."}
+                {totals.unpricedCount > 0 && ` ${totals.unpricedCount} item(s) awaiting price.`}
+              </div>
+            </div>
+
             <div className="form-field">
-              <label>Full Name</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} />
-              {errors.name && <div className="error">{errors.name}</div>}
+              <label htmlFor="co-name">Full Name</label>
+              <input id="co-name" data-autofocus value={name} onChange={(e) => setName(e.target.value)} autoComplete="name"
+                aria-invalid={!!errors.name} aria-describedby={errors.name ? "co-name-err" : undefined} />
+              {errors.name && <div className="error" id="co-name-err" role="alert">{errors.name}</div>}
             </div>
             <div className="form-field">
-              <label>Phone Number</label>
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0712 345 678" />
-              {errors.phone && <div className="error">{errors.phone}</div>}
+              <label htmlFor="co-phone">Phone Number</label>
+              <input id="co-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0712 345 678"
+                aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "co-phone-err" : undefined} />
+              {errors.phone && <div className="error" id="co-phone-err" role="alert">{errors.phone}</div>}
             </div>
             <div className="form-field">
-              <label>Delivery Location</label>
-              <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="e.g. Elgon View, Eldoret" />
-              {errors.location && <div className="error">{errors.location}</div>}
+              <label htmlFor="co-location">Delivery Location</label>
+              <input id="co-location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="e.g. Elgon View, Eldoret" autoComplete="street-address"
+                aria-invalid={!!errors.location} aria-describedby={errors.location ? "co-location-err" : undefined} />
+              {errors.location && <div className="error" id="co-location-err" role="alert">{errors.location}</div>}
             </div>
             <div className="form-row">
               <div className="form-field">
-                <label>Preferred Delivery Date</label>
-                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                <label htmlFor="co-date">Preferred Date (optional)</label>
+                <input id="co-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
               </div>
               <div className="form-field">
-                <label>Preferred Delivery Time</label>
-                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+                <label htmlFor="co-time">Preferred Time (optional)</label>
+                <input id="co-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
               </div>
             </div>
             <div className="form-field">
-              <label>Delivery Instructions (optional)</label>
-              <textarea rows={3} value={instructions} onChange={(e) => setInstructions(e.target.value)} placeholder="e.g. Please call when nearby." />
+              <label htmlFor="co-notes">Delivery Instructions (optional)</label>
+              <textarea id="co-notes" rows={3} value={instructions} onChange={(e) => setInstructions(e.target.value)} placeholder="e.g. Please call when nearby." />
             </div>
 
             <button className="btn btn-whatsapp btn-block" onClick={submit}>
@@ -170,5 +194,6 @@ export default function CheckoutModal({ items, cart, totals, onClose }) {
         )}
       </div>
     </div>
+    </ModalLayer>
   );
 }

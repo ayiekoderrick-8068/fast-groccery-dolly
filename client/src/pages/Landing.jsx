@@ -1,26 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, imageUrl } from "../api";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { PAGES } from "../lib/content";
 import { HERO_SLIDES } from "../lib/heroSlides";
 import ProductCard from "../components/ProductCard";
 import WholesaleSection from "../components/WholesaleSection";
 import HeroSlider from "../components/HeroSlider";
 import MeatPriceList from "../components/MeatPriceList";
+import HowItWorks from "../components/HowItWorks";
+import Carousel from "../components/Carousel";
 import { WhatsAppIcon } from "../components/CartDrawer";
 
 const OFFERS = [
-  { title: "Fresh Produce", text: "Fresh fruits, vegetables, herbs and everyday kitchen essentials.", image: "/images/tomatoes.jpg", link: "/shop" },
-  { title: "Meat & Poultry", text: "Fresh and chilled meat and poultry for homes and businesses.", image: "/images/beef_steak.svg", link: "/shop?category=Meat%20%26%20Poultry" },
-  { title: "Bulk Supplies", text: "Flexible quantities for restaurants, hotels, shops and other businesses.", image: "/images/sukuma_wiki.jpg", link: "/bulk-orders" },
-  { title: "Fresh Food Bundles", text: "Convenient food baskets and bundles for households and regular customers.", image: "/images/strawberries.jpg", link: "/shop#bundles" },
+  { title: "Fresh Produce", text: "Fresh fruits, vegetables, herbs and everyday kitchen essentials.", image: "/images/tomatoes.jpg", link: "/shop", cta: "Shop produce" },
+  { title: "Meat & Poultry", text: "Fresh and chilled meat and poultry for homes and businesses.", image: "/images/meat/choice-meat.jpg", link: "/shop?category=Meat%20%26%20Poultry", cta: "Shop meat" },
+  { title: "Bulk Supplies", text: "Flexible quantities for restaurants, hotels, shops and other businesses.", image: "/images/sukuma_wiki.jpg", link: "/bulk-orders", cta: "Build a bulk order" },
+  { title: "Fresh Food Bundles", text: "Convenient food baskets and bundles for households and regular customers.", image: "/images/strawberries.jpg", link: "/shop#bundles", cta: "See bundles" },
 ];
 
 const BENEFITS = [
   { title: "Fresh Products", text: "We focus on supplying fresh food and quality products." },
   { title: "Easy Ordering", text: "Build your entire order online without complicated checkout steps." },
-  { title: "WhatsApp Confirmation", text: "Talk directly with us before your order is finalized." },
+  { title: "WhatsApp Confirmation", text: "Send your order on WhatsApp and we'll confirm availability, delivery charges, payment and delivery time before it's finalized." },
   { title: "Flexible Quantities", text: "Order for your home, restaurant, shop, hotel or business." },
   { title: "Convenient Delivery", text: "Arrange delivery directly with our team." },
 ];
@@ -51,7 +53,7 @@ export default function Landing() {
               <div className="offer-body">
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
-                <Link to={o.link} className="btn btn-sm btn-ghost">Browse Products</Link>
+                <Link to={o.link} className="btn btn-sm btn-ghost">{o.cta} →</Link>
               </div>
             </div>
           ))}
@@ -61,15 +63,7 @@ export default function Landing() {
       <MeatPriceList />
 
       {/* HOW IT WORKS */}
-      <section className="container section-block how-it-works">
-        <div className="how-it-works-scroll">
-          <img
-            src={imageUrl("/images/how-it-works.png")}
-            alt="How Fast Frosty Supplies works: Browse & Select, Add to Cart, Send via WhatsApp, Confirm & Receive"
-            className="how-it-works-image"
-          />
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* WHY CHOOSE US */}
       <section className="container section-block">
@@ -88,9 +82,9 @@ export default function Landing() {
       {featured.length > 0 && (
         <section className="container section-block">
           <h2 className="section-heading">Popular This Week</h2>
-          <div className="grid">
-            {featured.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
+          <Carousel label="Popular this week">
+            {featured.map((p) => <div className="carousel-item" key={p.id}><ProductCard product={p} /></div>)}
+          </Carousel>
           <div style={{ textAlign: "center", marginTop: 18 }}>
             <Link to="/shop" className="btn btn-ghost">View All Products</Link>
           </div>
@@ -107,16 +101,6 @@ export default function Landing() {
           message="Hello Fast Frosty Supplies, I would like to enquire about a bulk food supply order for my business."
         />
       </div>
-
-      {/* WHATSAPP ORDERING */}
-      <section className="container section-block whatsapp-explainer">
-        <h2 className="section-heading">Simple Checkout Through WhatsApp</h2>
-        <p>
-          Once you have added everything you need, send your order directly to us on WhatsApp.
-          We'll confirm product availability, delivery charges, payment details and delivery time with you.
-        </p>
-        <Link to="/shop" className="btn">Start Shopping</Link>
-      </section>
 
       {/* ABOUT PREVIEW */}
       <section className="container section-block about-preview">

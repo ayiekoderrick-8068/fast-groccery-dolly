@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, fmt } from "../api";
-import { useSettings } from "../SettingsContext";
+import { useSettings } from "../settingsStore";
 import KichinjioMeatCard from "./KichinjioMeatCard";
 
 // Display order of the butchery-counter price list. The prices themselves

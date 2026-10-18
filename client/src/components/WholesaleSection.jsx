@@ -1,4 +1,4 @@
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { WhatsAppIcon } from "./CartDrawer";
 
 export default function WholesaleSection({

@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { api, fetchItem, imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartStore";
 import { getBadges, stockStatus, unitLabel, isBundle } from "../lib/product";
 import QtyControl from "../components/QtyControl";
 import ProductCard from "../components/ProductCard";
 
 export default function ProductPage() {
   const { id } = useParams();
+  // Keyed by id so all page state resets cleanly when navigating between
+  // products (e.g. via "related" cards) instead of being reset in an effect.
+  return <ProductView key={id} id={id} />;
+}
+
+function ProductView({ id }) {
   const navigate = useNavigate();
   const { cart, addToCart, setQty } = useCart();
   const [item, setItem] = useState(null);
@@ -19,21 +25,20 @@ export default function ProductPage() {
   const bundle = isBundle(item);
 
   useEffect(() => {
-    setItem(null);
-    setNotFound(false);
-    setRelated([]);
-    setBundleItems([]);
+    let cancelled = false;
     fetchItem(id).then((data) => {
+      if (cancelled) return;
       setItem(data);
       setSelectedQty(data.qtyType === "weight" ? 0.5 : 1);
       if (isBundle(data)) {
         Promise.all(data.items.map((x) => api.product(x.productId).then((p) => ({ ...x, product: p })).catch(() => null)))
-          .then((list) => setBundleItems(list.filter(Boolean)));
+          .then((list) => { if (!cancelled) setBundleItems(list.filter(Boolean)); });
       } else {
-        api.related(data.id).then(setRelated).catch(() => {});
+        api.related(data.id).then((r) => { if (!cancelled) setRelated(r); }).catch(() => {});
       }
-    }).catch(() => setNotFound(true));
+    }).catch(() => { if (!cancelled) setNotFound(true); });
     window.scrollTo(0, 0);
+    return () => { cancelled = true; };
   }, [id]);
 
   useEffect(() => {

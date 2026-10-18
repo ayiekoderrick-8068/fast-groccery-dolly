@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { api } from "../api";
+import { useProductList } from "../lib/useProductList";
 import { CATEGORY_LIST } from "../lib/categories";
 import { SORT_OPTIONS } from "../lib/sortOptions";
 import ProductCard from "../components/ProductCard";
+import Carousel from "../components/Carousel";
 import CategoryCard from "../components/CategoryCard";
 import WholesaleSection from "../components/WholesaleSection";
 
@@ -14,9 +16,11 @@ export default function Shop() {
   const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("popular");
-  const [products, setProducts] = useState([]);
   const [bundles, setBundles] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const params = { sort };
+  if (activeCategory !== "All") params.category = activeCategory;
+  if (search.trim()) params.search = search.trim();
+  const { list: products, loading } = useProductList(params);
 
   useEffect(() => {
     api.categories().then(setCategories).catch(() => {});
@@ -29,17 +33,6 @@ export default function Shop() {
     const el = document.getElementById(location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 200);
   }, [location.hash, loading]);
-
-  useEffect(() => {
-    setLoading(true);
-    const params = { sort };
-    if (activeCategory !== "All") params.category = activeCategory;
-    if (search.trim()) params.search = search.trim();
-    api.products(params).then((list) => {
-      setProducts(list);
-      setLoading(false);
-    }).catch(() => setLoading(false));
-  }, [activeCategory, search, sort]);
 
   const browsingAll = activeCategory === "All" && !search.trim();
 
@@ -129,13 +122,13 @@ function ProductRow({ title, items, id, showBadges = true }) {
   return (
     <section className="product-row-section" id={id}>
       <h2 className="section-title">{title}</h2>
-      <div className="row-scroll">
+      <Carousel label={title}>
         {items.map((p) => (
-          <div className="row-scroll-item" key={p.id}>
+          <div className="carousel-item" key={p.id}>
             <ProductCard product={p} showBadges={showBadges} />
           </div>
         ))}
-      </div>
+      </Carousel>
     </section>
   );
 }

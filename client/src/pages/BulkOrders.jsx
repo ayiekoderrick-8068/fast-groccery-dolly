@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
-import { useSettings, whatsappLink } from "../SettingsContext";
-import { useBulkOrder } from "../bulk/BulkOrderContext";
+import { useSettings, whatsappLink } from "../settingsStore";
+import { useBulkOrder } from "../bulk/bulkOrderStore";
 import { buildBulkWhatsAppMessage, generateOrderReference } from "../bulk/bulkWhatsapp";
 import { WhatsAppIcon } from "../components/CartDrawer";
 import BuildOrder from "../components/bulk/BuildOrder";

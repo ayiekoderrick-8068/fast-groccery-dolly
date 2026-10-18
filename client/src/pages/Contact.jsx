@@ -1,4 +1,4 @@
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { EMAIL, formatPhone } from "../lib/content";
 import { WhatsAppIcon } from "../components/CartDrawer";
 

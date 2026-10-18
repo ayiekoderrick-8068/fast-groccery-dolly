@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { imageUrl } from "../api";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { WhatsAppIcon } from "./CartDrawer";
 
 const ROTATE_MS = 6000;

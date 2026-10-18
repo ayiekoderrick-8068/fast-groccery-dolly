@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { imageUrl, fmt, priceOf, isPriceConfirmed } from "../api";
-import { useCart } from "../cart/CartContext";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useCart } from "../cart/cartStore";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { getBadges, stockStatus, qtyStep, unitLabel, isBundle, formatQty } from "../lib/product";
 import { CartIcon } from "./icons";
 import { WhatsAppIcon } from "./CartDrawer";
@@ -76,6 +76,7 @@ export default function ProductCard({ product, showBadges = true }) {
                   type="button"
                   onClick={() => setLocalQty((q) => Math.max(step, round(q - step)))}
                   disabled={qty <= step}
+                  aria-label={`Decrease quantity of ${product.name}`}
                 >
                   −
                 </button>
@@ -84,11 +85,12 @@ export default function ProductCard({ product, showBadges = true }) {
                   type="button"
                   onClick={() => setLocalQty((q) => Math.min(max, round(q + step)))}
                   disabled={qty >= max}
+                  aria-label={`Increase quantity of ${product.name}`}
                 >
                   +
                 </button>
               </div>
-              <button className="btn btn-outline btn-block" onClick={handleAdd}>
+              <button className="btn btn-outline btn-block btn-add" onClick={handleAdd}>
                 <CartIcon size={16} /> Add to Cart
               </button>
             </>

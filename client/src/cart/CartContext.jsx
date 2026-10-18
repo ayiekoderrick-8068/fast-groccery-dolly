@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { CartContext } from "./cartStore";
 
-const CartContext = createContext(null);
 const STORAGE_CART = "ffs_cart_v1";
 const STORAGE_CAPTAIN = "ffs_captain_v1";
 
@@ -76,10 +76,4 @@ export function CartProvider({ children }) {
 function removeKey(obj, key) {
   const { [key]: _, ...rest } = obj;
   return rest;
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error("useCart must be used within CartProvider");
-  return ctx;
 }

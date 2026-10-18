@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useSettings, whatsappLink } from "../SettingsContext";
+import { useSettings, whatsappLink } from "../settingsStore";
 import { PAGES, EMAIL, formatPhone } from "../lib/content";
 import { WhatsAppIcon } from "./CartDrawer";
+import ModalLayer from "./ModalLayer";
+
+const YEAR = new Date().getFullYear();
 
 export default function Footer() {
   const { whatsappNumber } = useSettings();
@@ -49,16 +52,18 @@ export default function Footer() {
           <button onClick={() => setOpenPage("terms")}>Terms</button>
         </div>
       </div>
-      <div className="footer-bottom">© {new Date().getFullYear()} Fast Frosty Supplies, Eldoret.</div>
+      <div className="footer-bottom">© {YEAR} Fast Frosty Supplies, Eldoret.</div>
 
       {openPage && (
-        <div className="modal-overlay" onClick={() => setOpenPage(null)}>
-          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <button className="drawer-close" onClick={() => setOpenPage(null)} aria-label="Close">×</button>
-            <h2>{PAGES[openPage].title}</h2>
-            <p style={{ whiteSpace: "pre-line", color: "var(--text2)", lineHeight: 1.6 }}>{PAGES[openPage].body}</p>
+        <ModalLayer onClose={() => setOpenPage(null)}>
+          <div className="modal-overlay" onClick={() => setOpenPage(null)}>
+            <div className="modal-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={PAGES[openPage].title} tabIndex={-1}>
+              <button className="drawer-close modal-close" onClick={() => setOpenPage(null)} aria-label="Close">×</button>
+              <h2>{PAGES[openPage].title}</h2>
+              <p style={{ whiteSpace: "pre-line", color: "var(--text2)", lineHeight: 1.6 }}>{PAGES[openPage].body}</p>
+            </div>
           </div>
-        </div>
+        </ModalLayer>
       )}
     </footer>
   );
