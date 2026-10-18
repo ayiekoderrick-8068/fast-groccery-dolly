@@ -61,6 +61,19 @@ export default function Landing() {
       </section>
 
 
+      {/* FEATURED PRODUCTS */}
+      {featured.length > 0 && (
+        <section className="container section-block">
+          <h2 className="section-heading">Popular This Week</h2>
+          <Carousel label="Popular this week">
+            {featured.map((p) => <div className="carousel-item" key={p.id}><ProductCard product={p} /></div>)}
+          </Carousel>
+          <div style={{ textAlign: "center", marginTop: 18 }}>
+            <Link to="/shop" className="btn btn-ghost">View All Products</Link>
+          </div>
+        </section>
+      )}
+
       {/* HOW IT WORKS */}
       <HowItWorks />
 
@@ -76,19 +89,6 @@ export default function Landing() {
           ))}
         </div>
       </section>
-
-      {/* FEATURED PRODUCTS */}
-      {featured.length > 0 && (
-        <section className="container section-block">
-          <h2 className="section-heading">Popular This Week</h2>
-          <Carousel label="Popular this week">
-            {featured.map((p) => <div className="carousel-item" key={p.id}><ProductCard product={p} /></div>)}
-          </Carousel>
-          <div style={{ textAlign: "center", marginTop: 18 }}>
-            <Link to="/shop" className="btn btn-ghost">View All Products</Link>
-          </div>
-        </section>
-      )}
 
       {/* BUSINESS / BULK ORDERS */}
       <div className="container">
