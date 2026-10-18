@@ -782,3 +782,29 @@ main { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+/* Homepage category navigation: high-contrast links and tidy responsive spacing. */
+.home-category-intro {
+  margin: -6px auto 26px;
+  max-width: 650px;
+  text-align: center;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.home-categories .offer-card { transition: transform .2s ease, box-shadow .2s ease; }
+.home-categories .offer-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, .09); }
+.home-categories .offer-image { display: block; }
+.home-categories .home-category-btn {
+  color: #fff;
+  background: #146b4c;
+  border: 1px solid #146b4c;
+  box-shadow: none;
+  text-decoration: none;
+}
+.home-categories .home-category-btn:hover { background: #0d5139; }
+.home-categories .home-category-btn:focus-visible { outline: 3px solid #d59e47; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .home-categories .offer-card { transition: none; }
+  .home-categories .offer-card:hover { transform: none; }
+}
