@@ -1,0 +1,47 @@
+# Run the whole stack:  docker compose up --build
+# Then open http://localhost:8080  (change the port with WEB_PORT in .env)
+name: fast-frosty
+
+services:
+  api:
+    build: ./server
+    image: fast-frosty-api:local
+    restart: unless-stopped
+    environment:
+      PORT: "4000"
+      # Optional overrides; unset values fall back to the app defaults.
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
+      WHOLESALE_WHATSAPP_NUMBER: ${WHOLESALE_WHATSAPP_NUMBER:-}
+      DELIVERY_FEE: ${DELIVERY_FEE:-}
+      CAPTAIN_ORDER_FEE: ${CAPTAIN_ORDER_FEE:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    # Not published to the host: only the web container reaches the API.
+    expose:
+      - "4000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: ./client
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-}
+    image: fast-frosty-web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_UPSTREAM: api:4000
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    # nginx-unprivileged needs writable temp dirs and the rendered config.
+    tmpfs:
+      - /tmp:uid=101,gid=101
+      - /etc/nginx/conf.d:uid=101,gid=101
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
