@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test_apple",
+    "name": "Test Apple",
+    "category": "Fruits",
+    "price": 300,
+    "stock": 50,
+    "unit": "kg",
+    "image": "/images/test_apple.png",
+    "featured": true,
+    "popular": false,
+    "keywords": ["apple", "tufaha"]
+  },
+  {
+    "id": "test_banana",
+    "name": "Test Banana",
+    "category": "Fruits",
+    "price": 120,
+    "stock": 0,
+    "unit": "bunch",
+    "image": "/images/test_banana.png",
+    "featured": false,
+    "popular": true,
+    "keywords": ["banana", "ndizi"]
+  },
+  {
+    "id": "test_carrot",
+    "name": "Test Carrot",
+    "category": "Vegetables",
+    "price": 80,
+    "stock": 20,
+    "unit": "kg",
+    "image": "/images/test_carrot.png",
+    "featured": true,
+    "popular": true,
+    "keywords": ["carrot", "karoti"]
+  },
+  {
+    "id": "test_mango",
+    "name": "Test Mango",
+    "category": "Fruits",
+    "price": 200,
+    "stock": 5,
+    "unit": "kg",
+    "image": "/images/test_mango.png",
+    "featured": false,
+    "popular": false,
+    "keywords": ["mango", "embe", "sweet fruit"]
+  }
+]
