@@ -38,7 +38,9 @@ const LINE_PATTERNS = [
 // Best-effort - free text is inherently ambiguous, so this is intentionally
 // forgiving rather than strict, and the result always stays user-editable.
 export function parseLine(line) {
-  const text = line.replace(/^[-*•\d.)]+\s*/, "").trim(); // strip "1. " / "- " / "• " bullets
+  // Strip list markers ("- ", "* ", "• ", "1. ", "1) ") but never a leading
+  // quantity: "20 kg tomatoes" and "2.5 kg of potatoes" must keep their number.
+  const text = line.replace(/^(?:[-*•]+\s*|\d+[.)]\s+)/, "").trim();
   if (!text) return null;
 
   let m = text.match(LINE_PATTERNS[0]);
@@ -58,6 +60,9 @@ export function parseLine(line) {
 export function parseCsvLine(line) {
   const cols = line.split(",").map((c) => c.trim()).filter(Boolean);
   if (cols.length < 2) return parseLine(line);
+  // "Tomatoes, 20 kg": quantity and unit in the same column.
+  const combined = cols.length === 2 && cols[1].match(new RegExp(`^(\\d+(?:\\.\\d+)?)\\s*(${UNIT_PATTERN})$`, "i"));
+  if (combined) return { name: cols[0], quantity: parseFloat(combined[1]), unit: combined[2].toLowerCase() };
   const [name, qty, unit] = cols;
   const quantity = parseFloat(qty);
   if (Number.isNaN(quantity)) return parseLine(line);

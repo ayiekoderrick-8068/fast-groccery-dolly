@@ -75,6 +75,12 @@ describe("parsing pasted lists", () => {
   test.each([
     ["Tomatoes 20kg", { name: "Tomatoes", quantity: 20, unit: "kg" }],
     ["Tomatoes, 20 kg", { name: "Tomatoes", quantity: 20, unit: "kg" }],
+    // Regression: a leading quantity used to be stripped like a list bullet.
+    ["20 kg tomatoes", { name: "tomatoes", quantity: 20, unit: "kg" }],
+    ["2.5 kg of potatoes", { name: "potatoes", quantity: 2.5, unit: "kg" }],
+    ["1.5 kg beef", { name: "beef", quantity: 1.5, unit: "kg" }],
+    ["2) Rice 3 kg", { name: "Rice", quantity: 3, unit: "kg" }],
+    ["• Onions 4 kg", { name: "Onions", quantity: 4, unit: "kg" }],
     ["Chicken 10 pieces", { name: "Chicken", quantity: 10, unit: "pieces" }],
     ["Onions 15", { name: "Onions", quantity: 15, unit: "" }],
     ["1. Cabbages 4 crate", { name: "Cabbages", quantity: 4, unit: "crate" }],
@@ -89,6 +95,9 @@ describe("parsing pasted lists", () => {
 
   test("CSV rows are split into name, quantity and unit", () => {
     expect(parseCsvLine("Tomatoes, 20, KG")).toEqual({ name: "Tomatoes", quantity: 20, unit: "kg" });
+    // Regression: quantity and unit in one column used to lose the unit.
+    expect(parseCsvLine("Tomatoes, 20 kg")).toEqual({ name: "Tomatoes", quantity: 20, unit: "kg" });
+    expect(parseCsvLine("Onions, 5 sack")).toEqual({ name: "Onions", quantity: 5, unit: "sack" });
     // Non-numeric quantity falls back to free-text parsing instead of NaN.
     expect(parseCsvLine("Tomatoes, lots").quantity).not.toBeNaN();
   });

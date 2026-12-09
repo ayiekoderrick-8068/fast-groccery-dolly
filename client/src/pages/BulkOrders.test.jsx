@@ -84,6 +84,35 @@ describe("Bulk order builder", () => {
     expect(screen.getByText("1 awaiting confirmation")).toBeInTheDocument();
   });
 
+  test("a product repeated within one pasted list is merged, not silently dropped", async () => {
+    const user = userEvent.setup({ delay: null });
+    setup();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Paste List" })).toBeEnabled());
+    await user.click(screen.getByRole("button", { name: "Paste List" }));
+    await user.click(screen.getByPlaceholderText(/Tomatoes 20kg/));
+    await user.paste("Test Tomatoes 20 kg\nDragon fruit 3 kg\nTest Tomatoes 5 kg");
+    await user.click(screen.getByRole("button", { name: "Convert to Order" }));
+
+    expect(await screen.findByText("Imported 3 items (1 merged with existing items).")).toBeInTheDocument();
+    expect(screen.getAllByDisplayValue("Test Tomatoes")).toHaveLength(1);
+    expect(screen.getByDisplayValue("25")).toBeInTheDocument(); // 20 + 5, nothing lost
+    expect(screen.getByText("Estimated Total").closest(".line")).toHaveTextContent("Ksh 2,250"); // 25 kg at the bulk rate of Ksh 90
+  });
+
+  test("pasting a product that is already in the order adds to the existing row", async () => {
+    const user = userEvent.setup({ delay: null });
+    setup();
+    await addTomatoRow(user, "12");
+    await user.click(screen.getByRole("button", { name: "Paste List" }));
+    await user.click(screen.getByPlaceholderText(/Tomatoes 20kg/));
+    await user.paste("20 kg Test Tomatoes");
+    await user.click(screen.getByRole("button", { name: "Convert to Order" }));
+
+    expect(await screen.findByText("Imported 1 item (1 merged with existing items).")).toBeInTheDocument();
+    expect(screen.getAllByDisplayValue("Test Tomatoes")).toHaveLength(1);
+    expect(screen.getByDisplayValue("32")).toBeInTheDocument(); // 12 + 20
+  });
+
   test("clearing the order asks for confirmation first", async () => {
     const user = userEvent.setup({ delay: null });
     setup();

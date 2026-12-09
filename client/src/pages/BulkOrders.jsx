@@ -54,12 +54,16 @@ export default function BulkOrders() {
     let mergedCount = 0;
     const toAdd = [];
     for (const draft of drafts) {
-      const existing = findDuplicate(draft) || toAdd.find((d) => d.productId && d.productId === draft.productId && d.unit === draft.unit);
-      if (existing && existing.id) {
-        mergeInto(existing.id, draft.quantity);
+      // A repeat within this same import batch is not in the order yet, so it
+      // must be merged into the pending draft - mergeInto() only knows about
+      // rows already in the order, and would silently drop the quantity.
+      const inBatch = toAdd.find((d) => d.productId && d.productId === draft.productId && d.unit === draft.unit);
+      const existing = inBatch ? null : findDuplicate(draft);
+      if (inBatch) {
+        inBatch.quantity = Math.round((inBatch.quantity + draft.quantity) * 100) / 100;
         mergedCount += 1;
       } else if (existing) {
-        existing.quantity += draft.quantity; // merged within this same import batch
+        mergeInto(existing.id, draft.quantity);
         mergedCount += 1;
       } else {
         toAdd.push(draft);

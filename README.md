@@ -210,7 +210,7 @@ Current results (local run at the time of writing; CI re-runs them on every push
 | Suite | Tests | Coverage |
 | --- | --- | --- |
 | Backend (`server/`) | 48 passing | `app.js`: 100% lines, 97.65% branches |
-| Frontend (`client/`) | 105 passing | 56.3% lines overall (see note) |
+| Frontend (`client/`) | 112 passing | 57.1% lines overall (see note) |
 
 What is tested:
 
