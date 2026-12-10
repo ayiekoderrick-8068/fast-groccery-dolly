@@ -1,0 +1,21 @@
+[
+  {
+    "id": "bundle-test-basket",
+    "name": "Test Basket",
+    "description": "Synthetic bundle used by the API tests.",
+    "price": 500,
+    "image": "/images/test_apple.png",
+    "items": [
+      { "productId": "test_apple", "qty": 1 },
+      { "productId": "test_carrot", "qty": 2 }
+    ]
+  },
+  {
+    "id": "bundle-test-small",
+    "name": "Test Small Pack",
+    "description": "Second synthetic bundle.",
+    "price": 150,
+    "image": "/images/test_mango.png",
+    "items": [{ "productId": "test_mango", "qty": 1 }]
+  }
+]

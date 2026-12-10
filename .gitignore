@@ -1,4 +1,29 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+build/
+
+# Environment files (keep the committed template)
 .env
+.env.*
+!.env.example
+
+# Logs
 *.log
+npm-debug.log*
+
+# Test and coverage artifacts
+coverage/
+.nyc_output/
+
+# Deployment tooling
+.vercel/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

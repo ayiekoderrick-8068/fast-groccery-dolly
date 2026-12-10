@@ -1,0 +1,115 @@
+name: CI
+
+# Continuous integration only: this workflow verifies changes. It never
+# deploys anything (production deploys are handled by Vercel separately).
+on:
+  push:
+  pull_request:
+
+# Least privilege: jobs only need to read the repository.
+permissions:
+  contents: read
+
+# A newer push to the same ref supersedes any run still in progress.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  frontend:
+    name: Frontend (lint, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test:coverage
+
+      - name: Production build
+        run: npm run build
+
+  backend:
+    name: Backend (test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm run test:coverage
+
+  docker:
+    name: Docker (build and smoke test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate Compose file
+        run: docker compose config --quiet
+
+      - name: Build images
+        run: docker compose build
+
+      # `--wait` blocks until every service's health check passes, so a
+      # container that starts but is unhealthy fails this step.
+      - name: Start the stack
+        run: docker compose up --detach --wait --wait-timeout 90
+        env:
+          WEB_PORT: "8080"
+
+      - name: Smoke test through the web container
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error http://localhost:8080/healthz
+          curl --fail --silent --show-error http://localhost:8080/api/health
+          curl --fail --silent --show-error http://localhost:8080/api/products | head -c 200
+          echo
+          # SPA deep links must fall back to index.html
+          curl --fail --silent --show-error --output /dev/null http://localhost:8080/shop/fruits
+          # Product images are served by the web container
+          curl --fail --silent --show-error --output /dev/null http://localhost:8080/images/carrots.jpg
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down --volumes
